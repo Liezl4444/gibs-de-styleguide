@@ -1,8 +1,10 @@
 /* ============================================================
-   GIBS Style Guide — Toolkit
-   1. UK/SA spelling troubleshooter
-   2. UDL/WCAG interactive idea generator
-   Runs fully client-side. No network.
+   GIBS Style Guide: Toolkit (v2.0)
+   1.  UK/SA spelling and dash troubleshooter
+   1b. GIBS approved-word register
+   1c. Reword with AI (Netlify function, network)
+   2.  UDL/WCAG interactive idea generator + AI build prompt
+   3.  Team notes (Netlify function, network)
    ============================================================ */
 (function () {
   "use strict";
@@ -72,13 +74,13 @@
 
   // Notes attached to specific corrections
   var NOTE = {
-    program:"UK 'programme' — keep 'program' only for computer code",
-    programs:"UK 'programmes' — keep 'program' only for computer code",
+    program:"UK 'programme'; keep 'program' only for computer code",
+    programs:"UK 'programmes'; keep 'program' only for computer code",
     check:"as a bank cheque; 'check' is fine for verifying",
     practiced:"verb takes -ise; the noun stays 'practice'",
     practicing:"verb takes -ise; the noun stays 'practice'",
-    utilize:"valid as 'utilise' — but prefer plain 'use'",
-    utilized:"valid as 'utilised' — but prefer plain 'use'"
+    utilize:"valid as 'utilise', but prefer plain 'use'",
+    utilized:"valid as 'utilised', but prefer plain 'use'"
   };
 
   // Words that look like -ize/-ise verbs but are NOT (don't suffix-convert)
@@ -129,12 +131,13 @@
       spResult.innerHTML = '<div class="verdict warn"><span class="vic">!</span><div>Type or paste some text first.</div></div>';
       return;
     }
+    var dashes = (text.match(/[\u2013\u2014]/g) || []).length;
     var spell = [];   // {from,to,note}
     var style = [];   // {from,to}
     var house = [];   // {from,to,note}  GIBS approved-word preferences
     var seenSpell = {}, seenStyle = {}, seenHouse = {};
 
-    // GIBS approved-word (house style) scan — phrases and words, case-insensitive
+    // GIBS approved-word (house style) scan: phrases and words, case-insensitive
     APPROVED.forEach(function (a) {
       if (!a.avoid) return;
       var re = new RegExp("\\b" + escapeRegex(a.avoid) + "\\b", "i");
@@ -161,28 +164,40 @@
       }
       return word;
     });
+    // Em and en dashes are banned in all GIBS copy (Checklist v6, section 13)
+    html = html.replace(/(\d)\s*\u2013\s*(\d)/g, '$1<mark class="sp-flag" title="Use \u2018to\u2019 for ranges">\u2013</mark>$2')
+               .replace(/\u2014/g, '<mark class="sp-flag" title="No em dashes: use a comma, full stop, colon or \u2018and\u2019">\u2014</mark>')
+               .replace(/\u2013(?![^<]*<\/mark>)/g, '<mark class="sp-flag" title="No en dashes: use a comma, full stop, colon or \u2018and\u2019">\u2013</mark>');
 
     var out = "";
-    if (spell.length === 0) {
-      out += '<div class="verdict ok"><span class="vic">\u2713</span><div><b>No US spellings found.</b> Nothing tripped our UK/SA rules. Remember this is a quick pass, not a full proofread.</div></div>';
+    var issues = spell.length + (dashes ? 1 : 0);
+    if (issues === 0) {
+      out += '<div class="verdict ok"><span class="vic" aria-hidden="true">\u2713</span><div><b>No US spellings or dashes found.</b> Nothing tripped our UK/SA rules. Remember this is a quick pass, not a full proofread.</div></div>';
     } else {
-      out += '<div class="verdict warn"><span class="vic">\u2715</span><div><b>' + spell.length +
-        (spell.length === 1 ? " spelling to fix." : " spellings to fix.") +
-        '</b> Swap the US forms for the GIBS UK/SA spelling.</div></div>';
+      var parts = [];
+      if (spell.length) parts.push(spell.length + (spell.length === 1 ? " spelling" : " spellings"));
+      if (dashes) parts.push(dashes + (dashes === 1 ? " em or en dash" : " em or en dashes"));
+      out += '<div class="verdict warn"><span class="vic" aria-hidden="true">\u2715</span><div><b>' + parts.join(" and ") +
+        ' to fix.</b>' + (spell.length ? ' Swap US forms for the GIBS UK/SA spelling.' : '') +
+        (dashes ? ' Replace every dash with a comma, full stop, colon or \u201cand\u201d, and write \u201cto\u201d for ranges.' : '') + '</div></div>';
     }
 
     out += '<div class="sp-output">' + html.replace(/\n/g, "<br>") + "</div>";
 
+    if (dashes) {
+      out += '<ul class="fixlist"><li><span class="from">\u2014 / \u2013</span><span class="arrow" aria-hidden="true">\u2192</span><span class="to">, . : and, or \u201cto\u201d</span><span class="why">' +
+        dashes + (dashes === 1 ? ' dash' : ' dashes') + ' found \u00b7 Checklist v6, section 13</span></li></ul>';
+    }
     if (spell.length) {
       out += '<ul class="fixlist">';
       spell.forEach(function (f) {
-        out += "<li><span class=\"from\">" + escapeHtml(f.from) + "</span><span class=\"arrow\">\u2192</span><span class=\"to\">" +
+        out += "<li><span class=\"from\">" + escapeHtml(f.from) + "</span><span class=\"arrow\" aria-hidden=\"true\">\u2192</span><span class=\"sr-only\"> change to </span><span class=\"to\">" +
           escapeHtml(f.to) + "</span>" + (f.note ? '<span class="why">' + escapeHtml(f.note) + "</span>" : "") + "</li>";
       });
       out += "</ul>";
     }
     if (style.length) {
-      out += '<p class="field-label" style="margin-top:20px">Also worth a look — jargon &amp; AI-tells</p>';
+      out += '<p class="field-label" style="margin-top:20px">Also worth a look: jargon &amp; AI-tells</p>';
       out += '<ul class="fixlist style">';
       style.forEach(function (f) {
         out += "<li><span class=\"from\">" + escapeHtml(f.from) + "</span><span class=\"arrow\">\u2192</span><span class=\"to\">" +
@@ -191,7 +206,7 @@
       out += "</ul>";
     }
     if (house.length) {
-      out += '<p class="field-label" style="margin-top:20px">GIBS house style — use the approved form</p>';
+      out += '<p class="field-label" style="margin-top:20px">GIBS house style: use the approved form</p>';
       out += '<ul class="fixlist house">';
       house.forEach(function (f) {
         out += "<li><span class=\"from\">" + escapeHtml(f.from) + "</span><span class=\"arrow\">\u2192</span><span class=\"to\">" +
@@ -199,8 +214,8 @@
       });
       out += "</ul>";
     }
-    if (spell.length || style.length || house.length) {
-      out += '<div class="legend"><span><i style="background:#fbe3e3;border:1px solid #9E191D"></i> US spelling</span>' +
+    if (spell.length || style.length || house.length || dashes) {
+      out += '<div class="legend"><span><i style="background:#fbe3e3;border:1px solid #9E191D"></i> US spelling or dash</span>' +
         '<span><i style="background:#fbeed6;border:1px solid #C9632F"></i> jargon / AI-tell</span>' +
         '<span><i style="background:#e4ecf8;border:1px solid #2A6FDB"></i> GIBS house style</span></div>';
     }
@@ -259,7 +274,7 @@
     }
     awBody.innerHTML = APPROVED.map(function (a, i) {
       return "<tr><td class=\"pref\">" + escapeHtml(a.pref) + "</td><td class=\"avoid\">" +
-        escapeHtml(a.avoid || "—") + "</td><td>" + escapeHtml(a.note || "") +
+        escapeHtml(a.avoid || "none") + "</td><td>" + escapeHtml(a.note || "") +
         "</td><td><button class=\"aw-del\" data-i=\"" + i + "\" aria-label=\"Remove " + escapeHtml(a.pref) + "\">\u00d7</button></td></tr>";
     }).join("");
     awBody.querySelectorAll(".aw-del").forEach(function (b) {
@@ -390,85 +405,92 @@
      2 · UDL / WCAG INTERACTIVE IDEA GENERATOR
      ========================================================== */
 
-  // udl keys: rep = representation, eng = engagement, act = action & expression
+  // udl keys: eng = engagement, rep = representation, act = action & expression (CAST UDL 3.0)
+  // tier: Print/Save and persistence tier from Checklist v6, section 8
+  //   1 = decorative / at-a-glance, 2 = content-only, 3 = learner input
   var PATTERNS = [
-    { name:"Flip cards", intents:["recall"], udl:["rep","eng"],
-      what:"Term on the front, definition on the back. Learners click or key to reveal — active recall in one tap.",
-      wcag:["Operable by keyboard (Enter / Space), with a visible focus ring","Use aria-pressed so screen readers announce flipped state","Both faces meet 4.5:1 contrast","Never put required or sequential content behind the flip"],
-      tip:"Best for term + definition or prompt + answer. Keep each face to one short idea." },
-    { name:"Matching pairs", intents:["recall","check"], udl:["act","eng"],
-      what:"Learners pair concepts with their definitions or examples by selecting, then connecting.",
-      wcag:["Offer a click-to-select alternative to drag-and-drop","Announce correct / incorrect via an aria-live region, not colour alone","Give a clear instruction and a reset","Ensure pairs are reachable and operable by keyboard"],
-      tip:"Great low-stakes warm-up. Cap it at 5–6 pairs so it stays scannable." },
-    { name:"Click-to-reveal list", intents:["recall","explore"], udl:["rep"],
-      what:"A list of prompts where each item expands to reveal detail on demand — learner controls the pace.",
-      wcag:["Use real <button> semantics for each trigger","Revealed content sits next in the DOM and reading order","Manage focus so it lands on the new content","Don't convey state by icon colour alone"],
+    { name:"Reveal cards", intents:["recall"], udl:["rep","eng"], tier:2,
+      what:"A prompt or term on each card with a button that shows and hides the answer. Active recall in one tap, without a 3D flip.",
+      wcag:["Each card's trigger is a real <button type=\"button\"> with aria-expanded and aria-controls","The answer sits next in reading order in a role=\"region\" labelled by the prompt","Button names make sense out of context (include the prompt in visually hidden text)","No 3D CSS flip: it is unreliable inside Aspire's iframe renderer"],
+      tip:"Best for term and definition or prompt and answer. Keep each card to one short idea." },
+    { name:"Matching pairs", intents:["recall","check"], udl:["act","eng"], tier:3,
+      what:"Learners pair concepts with their definitions or examples by selecting one, then its match.",
+      wcag:["Select-then-select works by keyboard; dragging is never the only way (WCAG 2.5.7)","Announce correct and incorrect in an aria-live region, with text and an icon, never colour alone","Clear instruction, a Reset button and a Print/Save button at the bottom","Targets at least 44 by 44px"],
+      tip:"A good low-stakes warm-up. Cap it at five or six pairs so it stays scannable." },
+    { name:"Click-to-reveal list", intents:["recall","explore"], udl:["rep"], tier:2,
+      what:"A list of prompts where each item expands to reveal detail on demand, so the learner controls the pace.",
+      wcag:["Real <button> triggers with aria-expanded; revealed content uses the hidden attribute","Revealed content sits next in the DOM and reading order","An Expand all button so learners can read everything in one view","Don't convey state by icon colour alone"],
       tip:"Use when detail would otherwise create a wall of text. Pairs well with the accordion pattern." },
-    { name:"Drag-to-categorise", intents:["apply","check"], udl:["act","eng"],
-      what:"Learners sort items into buckets (e.g. risk vs opportunity), applying a concept to make judgements.",
-      wcag:["Provide a keyboard path: select an item, then choose its category","Status and score via aria-live, never colour-only","State the rules up front and allow retry","Large hit targets (≥44px) for every draggable"],
-      tip:"Strong for 'apply the framework' moments. Keep categories to 2–4." },
-    { name:"Knowledge check (quiz)", intents:["check","recall"], udl:["eng"],
-      what:"A short set of questions with immediate, explanatory feedback — not just right/wrong.",
-      wcag:["Associate every option with a real <label>","Feedback uses words + icon, not colour alone","Announce results in an aria-live region","Fully keyboard-operable; no time limit, or make it adjustable"],
+    { name:"Drag-to-categorise", intents:["apply","check"], udl:["act","eng"], tier:3,
+      what:"Learners sort items into buckets (for example risk or opportunity), applying a concept to make judgements.",
+      wcag:["A keyboard path: select an item, then choose its category from buttons (WCAG 2.5.7)","Status and score in an aria-live region, never colour only","State the rules up front and allow retry","Targets at least 44 by 44px; green only for affirmative states"],
+      tip:"Strong for 'apply the framework' moments. Keep categories to two to four." },
+    { name:"Knowledge check (quiz)", intents:["check","recall"], udl:["eng"], tier:3,
+      what:"A short set of questions with immediate, explanatory feedback, not just right or wrong.",
+      wcag:["Group options in a <fieldset> with a <legend>; every option has a real <label>","Feedback in words plus an icon, announced in an aria-live region","No time limit, or an adjustable one","State that it is not graded, using the standard formative-status wording"],
       tip:"Write feedback that teaches: explain why a distractor is wrong, not just that it is." },
-    { name:"Tabbed views", intents:["compare","explore"], udl:["rep"],
-      what:"Parallel, comparable content (e.g. theory / example / apply) split across tabs the learner switches between.",
-      wcag:["Implement the ARIA tabs pattern: roving tabindex, arrow-key nav","Each panel labelled by its tab (aria-controls / aria-labelledby)","aria-selected reflects the active tab","Don't use tabs for one continuous narrative"],
-      tip:"Ideal for comparing perspectives side-by-side. Three to four tabs is the sweet spot." },
-    { name:"Comparison table", intents:["compare"], udl:["rep"],
-      what:"A structured side-by-side of options against shared criteria — the clearest way to compare.",
-      wcag:["Use <th scope> for row and column headers","Add a <caption> describing the table","Never encode meaning in cell colour alone","Keep it readable when zoomed and on narrow screens"],
+    { name:"Tabbed views", intents:["compare","explore"], udl:["rep"], tier:2,
+      what:"Parallel alternatives (for example theory, example, apply) split across tabs the learner switches between.",
+      wcag:["Full ARIA tabs pattern: tablist, tab, tabpanel, aria-selected, roving tabindex","Left and Right arrows move between tabs; Home and End jump to the first and last","Render every panel once and toggle hidden; never rebuild panels on click","Don't use tabs for content meant to be read in order"],
+      tip:"Ideal for comparing perspectives. Three or four tabs is the sweet spot; print shows all panels." },
+    { name:"Comparison table", intents:["compare"], udl:["rep"], tier:2,
+      what:"A structured side-by-side of options against shared criteria: the clearest way to compare.",
+      wcag:["Use <th scope> for row and column headers","Add a <caption> describing the table","Never encode meaning in cell colour alone","Readable at 200% zoom and at 360px wide without sideways page scroll"],
       tip:"Resist decorative data. Every row and column should earn its place." },
-    { name:"Before / after slider", intents:["compare","explore"], udl:["rep"],
-      what:"A draggable divider reveals a 'before' and 'after' state of the same image or scenario.",
-      wcag:["Expose it as role=slider with aria-valuenow / aria-valuetext","Move it with arrow keys, not just the pointer","Provide a text description of both states","Strong contrast on the handle and labels"],
-      tip:"Powerful for change, growth, or design critique. Always caption what changed." },
-    { name:"Branching scenario", intents:["apply"], udl:["eng","act"],
-      what:"Learners make a decision, see the consequence, and continue — practising judgement in a safe space.",
-      wcag:["Each choice is a real button or link, reachable by keyboard","Move focus to the new node and announce the change","Offer a way to go back or restart","Provide a text summary of the path for screen-reader users"],
-      tip:"Anchor it in a realistic, ideally African, business situation. Keep branches to 2–3 deep." },
-    { name:"Decision tree / flow", intents:["apply","sequence"], udl:["act","rep"],
+    { name:"Before / after slider", intents:["compare","explore"], udl:["rep"], tier:1,
+      what:"A divider the learner moves to reveal a 'before' and 'after' state of the same image or scenario.",
+      wcag:["Expose it as role=\"slider\" with aria-valuenow and aria-valuetext","Arrow keys and buttons move it; dragging is never the only way (WCAG 2.5.7)","A text description of both states in the figure caption","Both images are figures with a title box and caption box"],
+      tip:"Powerful for change, growth or design critique. Always caption what changed." },
+    { name:"Branching scenario", intents:["apply"], udl:["eng","act"], tier:3,
+      what:"Learners make a decision, see the consequence and continue: practising judgement in a safe space.",
+      wcag:["Each choice is a real button, reachable by keyboard","Move focus to the new step's heading and announce the change","A way to go back or restart, and a text summary of the path taken","Fictional organisations and people only; no real names or quotes from public figures"],
+      tip:"Anchor it in a realistic, ideally African, business situation. Keep branches two to three deep." },
+    { name:"Decision tree / flow", intents:["apply","sequence"], udl:["act","rep"], tier:2,
       what:"An interactive 'if this, then that' guide learners walk through to reach a recommendation.",
-      wcag:["Every node and choice operable by keyboard with visible focus","Provide an equivalent text or linear version of the logic","Don't rely on layout/colour alone to show the path","Announce each step as it appears"],
-      tip:"Best when there's a real procedure or diagnostic to follow. Pair with a downloadable version." },
-    { name:"Sequence / ordering", intents:["sequence","check"], udl:["act"],
-      what:"Learners arrange steps, events, or priorities into the correct order to show process understanding.",
-      wcag:["Provide move-up / move-down buttons as a keyboard alternative to dragging","Announce each item's new position via aria-live","Clear instructions and a reset","Adequate spacing and target size for each item"],
+      wcag:["Every node and choice operable by keyboard with a visible two-layer teal focus ring","An equivalent text or linear version of the logic","Don't rely on layout or colour alone to show the path","Announce each step as it appears"],
+      tip:"Best when there's a real procedure or diagnostic to follow. Offer the linear version in print." },
+    { name:"Sequence / ordering", intents:["sequence","check"], udl:["act"], tier:3,
+      what:"Learners arrange steps, events or priorities into the correct order to show process understanding.",
+      wcag:["Move up and move down buttons as the keyboard alternative to dragging (WCAG 2.5.7)","Announce each item's new position in an aria-live region","Clear instructions and a Reset button","Use explicit position classes, not nth-of-type selectors"],
       tip:"Ideal for processes and methodologies. Give feedback on the logic, not just the order." },
-    { name:"Interactive timeline", intents:["sequence","explore"], udl:["rep"],
+    { name:"Interactive timeline", intents:["sequence","explore"], udl:["rep"], tier:2,
       what:"A navigable timeline of events or phases, each opening to richer detail.",
-      wcag:["Build on a semantic ordered list, not just absolute positioning","Keyboard-navigable points with visible focus","Provide a text alternative to any horizontal-scroll-only view","Don't lock meaning to position or colour alone"],
-      tip:"Great for case histories and phased models. Keep nodes to a readable number (6–8)." },
-    { name:"Image hotspots", intents:["explore","apply"], udl:["rep","eng"],
-      what:"A labelled image where focusable markers reveal explanations — explore a diagram, workspace, or map.",
-      wcag:["Each hotspot is a focusable button with a descriptive label","Trigger on click/focus, never hover alone","Meaningful alt text on the base image","Markers large enough to target and high-contrast"],
-      tip:"Brilliant for 'spot the issue' or anatomy-of-a-thing content. Number the hotspots for order." },
-    { name:"Annotated diagram", intents:["explore"], udl:["rep"],
-      what:"A diagram with callouts that explain each part, building a mental model piece by piece.",
-      wcag:["Give every annotation a text equivalent in logical reading order","Don't depend on spatial position to convey relationships","Sufficient contrast for lines, labels and fills","Scalable without breaking when zoomed to 200%"],
+      wcag:["Build on a semantic ordered list, not absolute positioning","Keyboard-navigable points with a visible focus ring","A text alternative to any horizontal-scroll-only view; no fixed-height scroll boxes","Don't lock meaning to position or colour alone"],
+      tip:"Great for case histories and phased models. Keep to six to eight nodes." },
+    { name:"Image hotspots", intents:["explore","apply"], udl:["rep","eng"], tier:2,
+      what:"A figure where focusable markers reveal explanations: explore a diagram, workspace or map.",
+      wcag:["Each hotspot is a focusable button with a descriptive label","Trigger on click or keyboard, never hover alone","The base image is a figure: title box, caption box and alt text, with no text baked into it","Markers at least 44 by 44px and high-contrast"],
+      tip:"Brilliant for 'spot the issue' content. Number the hotspots only if the order means something." },
+    { name:"Annotated diagram", intents:["explore"], udl:["rep"], tier:1,
+      what:"A recreated diagram with callouts that explain each part, building a mental model piece by piece.",
+      wcag:["It is a figure: no hero panel; title box, caption box and alt text","SVG uses role=\"img\" with <title> and <desc> referenced by aria-labelledby","A full text alternative next to it for every annotation","Scales without breaking at 200% zoom; sufficient contrast for lines and labels"],
       tip:"Use for frameworks and models. Reveal annotations on demand to avoid overload." },
-    { name:"Accordion", intents:["explore"], udl:["rep"],
-      what:"Stacked, expandable panels for optional detail, FAQs, or deep-dives the learner can choose to open.",
-      wcag:["Prefer native <details>/<summary> for free keyboard + SR support","Keep essential, sequential learning visible by default","Indicate state with text/icon plus colour","Logical heading levels inside each panel"],
+    { name:"Accordion", intents:["explore"], udl:["rep"], tier:2,
+      what:"Stacked, expandable panels for optional detail, FAQs or deep-dives the learner can choose to open.",
+      wcag:["Real <button> headers with aria-expanded and aria-controls; panels are role=\"region\"","Up and Down arrows move between headers; Home and End jump to first and last","Expand all and Collapse all buttons; a beforeprint handler opens every panel","Round header and panel corners separately; don't clip with overflow: hidden (WebKit)"],
       tip:"Perfect for 'want to go deeper?' content. Don't hide anything assessed inside it." },
-    { name:"Reflection prompt + scale", intents:["reflect"], udl:["eng","act"],
+    { name:"Reflection prompt + scale", intents:["reflect"], udl:["eng","act"], tier:3,
       what:"An open prompt plus a confidence or agreement scale, inviting learners to self-assess and connect.",
-      wcag:["Label the text area and the scale control clearly","Expose the scale as a slider with aria-valuetext","Save responses locally so reflections persist","Never require a response to progress — keep it low-pressure"],
-      tip:"Anchor reflection to their own organisation. Store entries in localStorage so they aren't lost." },
-    { name:"Self-assessment checklist", intents:["reflect","check"], udl:["eng"],
+      wcag:["Label the text area and the scale; expose the scale as a slider with aria-valuetext","Show the standard persistence notice near the input, word for word","A Print/Save button at the bottom and a Copy My Notes action that includes every field","Never require a response to progress; open with a short 'why' statement"],
+      tip:"Anchor reflection to the learner's own organisation. Don't rely on localStorage: it is unreliable inside Aspire's iframe." },
+    { name:"Self-assessment checklist", intents:["reflect","check"], udl:["eng"], tier:3,
       what:"Learners rate themselves against the learning outcomes, surfacing what to revisit.",
-      wcag:["Use real checkboxes with associated labels","Group with <fieldset> and a <legend>","Announce progress / score via aria-live","Operable and visible at every zoom level"],
+      wcag:["Real checkboxes with labels, grouped in a <fieldset> with a <legend>","Announce progress in an aria-live region","Persistence notice and a Print/Save button at the bottom","Operable and visible at every zoom level"],
       tip:"Tie each item directly to a learning outcome verb. End with a 'what next' nudge." },
-    { name:"Scenario simulation", intents:["apply"], udl:["eng","act"],
-      what:"A short role-play where inputs change the outcome — learners test decisions and see ripple effects.",
-      wcag:["Every control keyboard-operable with visible focus","Provide a text transcript of states and outcomes","No reliance on fast reactions; make any timing adjustable","Announce outcome changes via aria-live"],
-      tip:"High effort, high reward — reserve for your flagship 'apply it' moment per module." }
+    { name:"Scenario simulation", intents:["apply"], udl:["eng","act"], tier:3,
+      what:"A short role-play where inputs change the outcome, so learners test decisions and see ripple effects.",
+      wcag:["Every control keyboard-operable with a visible focus ring","A text record of states and outcomes, exportable with Print/Save","No reliance on fast reactions; any timing adjustable","Announce outcome changes in an aria-live region"],
+      tip:"High effort, high reward. Reserve it for one flagship 'apply it' moment per module, and keep complexity proportional to the learning value." }
   ];
 
-  var UDL_LABEL = { rep:"Multiple means of representation", eng:"Multiple means of engagement", act:"Multiple means of action & expression" };
+  var UDL_LABEL = { eng:"Multiple means of engagement", rep:"Multiple means of representation", act:"Multiple means of action & expression" };
   var UDL_CLASS = { rep:"rep", eng:"eng", act:"act" };
-  var UDL_SHORT = { rep:"Representation", eng:"Engagement", act:"Action & Expression" };
+  var UDL_SHORT = { eng:"Engagement", rep:"Representation", act:"Action & Expression" };
+  var TIER_TEXT = {
+    1: "Tier 1 · at-a-glance: no Print/Save button, no persistence notice.",
+    2: "Tier 2 · content only: Print/Save button at the bottom, no persistence notice.",
+    3: "Tier 3 · learner input: Print/Save button at the bottom, a Copy My Notes export of every field, and the standard persistence notice word for word."
+  };
 
   var currentIntent = "recall";
   var lastShown = null;
@@ -490,6 +512,8 @@
     var pick = choices[Math.floor(Math.random() * choices.length)];
     lastShown = pick.name;
     renderIdea(pick, pool.length);
+    var t = document.getElementById("idea-title");
+    if (t) t.focus();
   }
 
   function renderIdea(p, poolSize) {
@@ -498,20 +522,21 @@
       return '<span class="ut ' + UDL_CLASS[u] + '">' + UDL_SHORT[u] + "</span>";
     }).join("");
     var wcag = p.wcag.map(function (w) {
-      return '<li><span class="bx">\u2713</span><span>' + w + "</span></li>";
+      return '<li><span class="bx" aria-hidden="true">✓</span><span>' + escapeHtml(w) + "</span></li>";
     }).join("");
 
     ideaOut.innerHTML =
       '<div class="idea-card">' +
         '<div class="kicker">Suggested interaction</div>' +
-        "<h4>" + p.name + "</h4>" +
-        '<p class="what">' + p.what + "</p>" +
-        '<div class="idea-sec"><div class="lab">Why it works — UDL</div><div class="udl-tags">' + udlTags + "</div></div>" +
-        '<div class="idea-sec"><div class="lab">Make it accessible — WCAG 2.1 AA</div><ul class="wcag-list">' + wcag + "</ul></div>" +
-        '<div class="idea-tip"><b>GIBS tip&nbsp;·</b> ' + p.tip + "</div>" +
+        '<h4 id="idea-title" tabindex="-1">' + escapeHtml(p.name) + "</h4>" +
+        '<p class="what">' + escapeHtml(p.what) + "</p>" +
+        '<div class="idea-sec"><div class="lab">Why it works: UDL</div><div class="udl-tags">' + udlTags + "</div></div>" +
+        '<div class="idea-sec"><div class="lab">Save and print: Checklist v6, section 8</div><p class="small-note" style="margin:0">' + TIER_TEXT[p.tier] + "</p></div>" +
+        '<div class="idea-sec"><div class="lab">Make it accessible: WCAG 2.2 AA</div><ul class="wcag-list">' + wcag + "</ul></div>" +
+        '<div class="idea-tip"><b>GIBS tip&nbsp;·</b> ' + escapeHtml(p.tip) + "</div>" +
         '<div class="btn-row">' +
-          '<button class="btn idea-prompt-btn" id="idea-prompt">Get an AI build prompt &rarr;</button>' +
-          '<button class="btn btn-ghost" id="idea-again">' + (poolSize > 1 ? "Another idea" : "Regenerate") + "</button>" +
+          '<button type="button" class="btn idea-prompt-btn" id="idea-prompt">Get an AI build prompt &rarr;</button>' +
+          '<button type="button" class="btn btn-ghost" id="idea-again">' + (poolSize > 1 ? "Another idea" : "Regenerate") + "</button>" +
         "</div>" +
       "</div>";
     var again = document.getElementById("idea-again");
@@ -522,12 +547,20 @@
 
   /* ---------- AI build-prompt pop-out ---------- */
   var GIBS_STANDARDS =
-    "BRAND & STANDARDS — apply all of these:\n" +
-    "- Voice: warm, human, plain and credible. Write all learner-facing text in UK / South African English (organise, colour, programme, centre). No jargon or AI-tells (avoid \"delve\", \"leverage\", \"unlock\", \"seamless\", \"elevate\"). No emoji.\n" +
-    "- Colour: primary GIBS Blue #002C77 on a warm off-white background #FAF7F1, white cards, dark text #20242C. Use ONE accent from the GIBS palette sparingly if needed (teal #007378, green #326430, orange #C9632F, purple #5C2F6F). All text must meet 4.5:1 contrast.\n" +
-    "- Type: Arial stack (font-family: Arial, \"Helvetica Neue\", Helvetica, sans-serif) — the GIBS digital typeface. Headings bold, body regular and at least 16px. Capitalisation: Title Case for the page title; sentence case for in-page headings (Header, Subheader), body, buttons and labels. Never ALL CAPS — use bold for emphasis. Use heading levels in structural order (Title → Header → Subheader → Paragraph) without skipping.\n" +
-    "- Build: ONE self-contained HTML file with inline CSS and vanilla JavaScript. No external libraries, fonts, frameworks or CDN links, so it runs offline inside the LMS. Make it responsive; touch/click targets at least 44x44px.\n" +
-    "- Blackboard: if this will be pasted into Blackboard Ultra's HTML editor, use inline styles only (no <style>, <script> or class selectors) and avoid icon fonts or emoji — use a coloured bar and a bold text label instead, so meaning never depends on an icon or on colour alone.";
+    "GOVERNING STANDARD: GIBS Interactive Build Checklist v6. Apply all of these:\n" +
+    "- File: ONE self-contained .html file. One <style> block with every rule scoped under .gibs-interactive (no global selectors on body, *, h1, button). One <script> block at the bottom, wrapped in an IIFE. No external CSS, JS, fonts, icon libraries or CDNs. Inline SVG icons only. Images, if any, load with <img src> from the GIBS institutional image repository URL only.\n" +
+    "- Palette (locked): define these inside .gibs-interactive, never on :root: --blue #002c77 (primary, hero, default buttons), --teal #007378 (focus rings, accents), --purple #5c2f6f, --orange #c9632f (border or tint only, never text), --maroon #7b293d (secondary accent, used moderately), --green #326430 (affirmative states only), --ink #1a1a1a (body text), --muted rgba(0,44,119,.62). Backgrounds and borders are rgba() tints of these; never invent a hex. Three-stage sequences run blue, teal, purple. Colour never carries meaning alone.\n" +
+    "- Type: font-family: Arial, Helvetica, sans-serif set once on .gibs-interactive. Headings font-weight 800, scaled with clamp(). Body text at least 16px. Title Case for the page title only; sentence case for headings, buttons and labels. Never ALL CAPS on passages.\n" +
+    "- Shape: every surface is rounded. 8px for buttons, callouts and the hero (via --hero-radius: 8px); 14px to 16px for cards and panels. Card shadow 0 12px 26px rgba(0,0,0,.10). Callout border-left accent 4px. Buttons are never pills. Max content width 900 to 1100px, centred; one column below 760px. No fixed heights with internal scrolling.\n" +
+    "- Opening: an interactive activity opens with a navy hero panel (one <h1> with weight 800, one sentence of instruction, centred; style text via .hero h1 and .hero p). Activities state a short 'why' before the 'how to use'.\n" +
+    "- Structure: a skip link to the single <main> element; headings in order with no skipped levels; all repeated content in ONE JS data array rendered by ONE function. Render once, then toggle hidden; never re-render the DOM on interaction (it wipes learner input).\n" +
+    "- Accessibility (WCAG 2.2 AA): real <button type=\"button\"> elements, addEventListener only (no inline onclick). Two-layer teal focus ring: :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(0,115,120,.25); }. Touch targets at least 44x44px. aria-expanded/aria-controls on toggles; role=\"region\" panels; aria-live=\"polite\" for updates. A 'Tip:' line under the controls naming the keys that work. @media (prefers-reduced-motion: reduce) disables transitions. Text reflows at 200% zoom; layout survives rotation.\n" +
+    "- Print and save: Reset/Expand controls only where real state exists, ghost style, in a centred row below the content. Print/Save button at the BOTTOM, hidden in print. @media print shows ALL content (print stack from the same data array or a beforeprint expand), with print-color-adjust: exact on .gibs-interactive and break-inside: avoid on cards. Apply the tier stated below.\n" +
+    "- Writing: UK / South African English (organise, colour, programme, centre). Warm, plain and credible; no jargon or AI-tells (no \"delve\", \"leverage\", \"unlock\", \"seamless\", \"elevate\"). No emoji. NO em dashes or en dashes anywhere, including code comments: use a comma, full stop, colon or 'and', and 'to' for ranges. Acronyms expanded on first use. Fictional organisations and people only in scenarios.\n" +
+    "- Never: localStorage as the only save path, 3D CSS flip cards, checkbox-hack accordions, nth-of-type positioning, text baked into images, AI-generated logos.";
+
+  var PERSIST_NOTICE = "Your responses in this activity are not automatically saved. If you leave this page, refresh it, or move to another topic, your typed responses will be lost. Please use the Print/Save button to save your work to your device before navigating away.";
+  var FORMATIVE_NOTICE = "This activity is not graded. It's an opportunity to consolidate, apply, and deepen your understanding of the course content. It doesn't count towards your final mark unless the course clearly marks it as a graded assessment.";
 
   function buildPrompt(p, tool) {
     var wcagBullets = p.wcag.map(function (w) { return "  - " + w; }).join("\n");
@@ -535,33 +568,40 @@
 
     var opener, closer;
     if (tool === "claude-code") {
-      opener = "I'm using Claude Code. Create a new file `interactive.html` and build the learning interaction described below. After writing it, open it and confirm it renders with no console errors, is fully keyboard-operable, and meets the accessibility checklist.";
-      closer = "Deliver the finished, self-contained interactive.html.";
+      opener = "I'm using Claude Code. Create a new file `interactive.html` and build the learning interaction described below. After writing it, open it and confirm it renders with no console errors, is fully keyboard-operable, and meets every point of the accessibility checklist.";
+      closer = "Deliver the finished, self-contained interactive.html, then list any checklist item you could not meet as a known exception with a reason.";
     } else if (tool === "editor") {
       opener = "I'm using an AI coding assistant in my editor. Generate the complete, self-contained HTML for the learning interaction described below, written into the open file.";
-      closer = "Output the full HTML file, ready to save and open in a browser.";
+      closer = "Output the full HTML file, ready to save and open in a browser. Then list any checklist item you could not meet as a known exception with a reason.";
     } else { // chat
       opener = "Please build the learning interaction described below and reply with ONE complete, copy-pasteable HTML file in a single code block.";
-      closer = "Return only the finished HTML in one code block.";
+      closer = "Return the finished HTML in one code block, then list any checklist item you could not meet as a known exception with a reason.";
     }
+
+    var tierBlock = "SAVE AND PRINT TIER (Checklist v6, section 8)\n" + TIER_TEXT[p.tier] + "\n";
+    if (p.tier === 3) {
+      tierBlock += "Use this persistence notice exactly, near the input area:\n\"" + PERSIST_NOTICE + "\"\n";
+    }
+    tierBlock += "If the activity is not graded, include this wording exactly:\n\"" + FORMATIVE_NOTICE + "\"\n";
 
     return opener + "\n\n" +
       "WHAT TO BUILD\n" +
-      "A \"" + p.name + "\" interaction for a GIBS online course module.\n" +
+      "A \"" + p.name + "\" interaction for a GIBS online course in Aspire (the GIBS name for Blackboard Ultra).\n" +
       "How it works: " + p.what + "\n" +
       "Design tip: " + p.tip + "\n" +
-      "It should support these UDL principles: " + udlText + ".\n\n" +
+      "It should support these UDL principles (CAST UDL Guidelines 3.0): " + udlText + ".\n\n" +
       "FILL IN FOR YOUR COURSE (replace the brackets):\n" +
+      "- Interactive title: [TITLE IN TITLE CASE]\n" +
       "- Module / topic: [DESCRIBE YOUR TOPIC]\n" +
+      "- Why this activity matters (one or two sentences for the learner): [PURPOSE]\n" +
       "- Learning outcome it serves: [e.g. \"analyse … and recommend …\"]\n" +
       "- The content to use (items / steps / questions + answers / feedback): [LIST YOUR CONTENT HERE]\n\n" +
+      tierBlock + "\n" +
       GIBS_STANDARDS + "\n\n" +
-      "ACCESSIBILITY CHECKLIST — the build must satisfy every point (WCAG 2.1 AA):\n" +
-      wcagBullets + "\n" +
-      "  - Provide meaningful text alternatives and a visible keyboard focus state throughout.\n\n" +
+      "PATTERN-SPECIFIC ACCESSIBILITY CHECKLIST (every point must be met):\n" +
+      wcagBullets + "\n\n" +
       closer;
   }
-
   var lastPattern = null;
   var currentTool = "claude-code";
   var promptTrigger = null;
@@ -570,7 +610,7 @@
   function refreshPromptText() {
     if (!lastPattern) return;
     document.getElementById("pm-text").value = buildPrompt(lastPattern, currentTool);
-    document.getElementById("pm-sub").textContent = lastPattern.name + " — ready to paste";
+    document.getElementById("pm-sub").textContent = lastPattern.name + ": ready to paste";
   }
 
   function openPromptModal(p) {
@@ -588,7 +628,17 @@
     if (copied) copied.classList.remove("show");
     if (promptTrigger && promptTrigger.focus) promptTrigger.focus();
   }
-  function onModalKey(e) { if (e.key === "Escape") closePromptModal(); }
+  function onModalKey(e) {
+    if (e.key === "Escape") { closePromptModal(); return; }
+    if (e.key !== "Tab") return;
+    // keep focus inside the dialog (aria-modal)
+    var f = Array.prototype.slice.call(modal.querySelectorAll('button, textarea, [href], input, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 
   if (modal) {
     document.getElementById("pm-close").addEventListener("click", closePromptModal);
@@ -672,9 +722,11 @@
     var allNotes = [];
 
     function curTab() {
-      var t = document.querySelector('.tab[aria-selected="true"]');
+      // v2.0 fix: the nav uses .sidenav-item, so v1 notes all landed on Overview
+      var t = document.querySelector('.sidenav-item[aria-selected="true"]');
       if (!t) return { key: "p-overview", label: "Overview" };
-      return { key: t.getAttribute("aria-controls") || "p-overview", label: t.textContent.replace(/^\s*\d+\s*/, "").trim() };
+      var lbl = t.querySelector(".nav-label");
+      return { key: t.getAttribute("aria-controls") || "p-overview", label: lbl ? lbl.textContent.trim() : t.textContent.trim() };
     }
     function fmtTime(ts) {
       var d = new Date(ts);
@@ -685,6 +737,8 @@
     function updateCount() {
       var open = notesForTab().filter(function (n) { return !n.resolved; }).length;
       notesCount.hidden = open === 0; notesCount.textContent = open;
+      var sr = document.getElementById("notes-count-sr");
+      if (sr) sr.textContent = open ? ", " + open + (open === 1 ? " open note" : " open notes") + " on this page" : "";
     }
     function getPass() { try { return localStorage.getItem("gibs-notes-pass") || ""; } catch (e) { return ""; } }
     function setPass(p) { try { localStorage.setItem("gibs-notes-pass", p); } catch (e) {} }
@@ -694,17 +748,17 @@
       notesTabLabel.textContent = "On: " + t.label;
       var ns = notesForTab().slice().sort(function (a, b) { return b.ts - a.ts; });
       if (!ns.length) {
-        notesList.innerHTML = '<div class="notes-empty">No notes on this page yet. Add a question or suggestion below — your colleagues will see it here.</div>';
+        notesList.innerHTML = '<div class="notes-empty">No notes on this page yet. Add a question or suggestion below and your colleagues will see it here.</div>';
       } else {
         notesList.innerHTML = ns.map(function (n) {
           var c = n.kind === "suggestion" ? "var(--green)" : "var(--blue)";
           return '<div class="note ' + (n.resolved ? "resolved" : "") + '" style="--c:' + c + '">' +
             '<div class="note-top"><span class="note-name">' + escapeHtml(n.name || "Anonymous") + "</span>" +
-            '<span class="note-kind ' + n.kind + '">' + (n.kind === "suggestion" ? "Suggestion" : "Question") + "</span>" +
+            '<span class="note-kind ' + (n.kind === "suggestion" ? "suggestion" : "question") + '">' + (n.kind === "suggestion" ? "Suggestion" : "Question") + "</span>" +
             '<span class="note-time">' + fmtTime(n.ts) + "</span></div>" +
             '<div class="note-text">' + escapeHtml(n.text) + "</div>" +
-            '<div class="note-tools"><button data-act="resolve" data-id="' + n.id + '">' + (n.resolved ? "Reopen" : "Mark resolved") + "</button>" +
-            '<button data-act="delete" data-id="' + n.id + '">Delete</button></div></div>';
+            '<div class="note-tools"><button type="button" data-act="resolve" data-id="' + escapeHtml(n.id) + '">' + (n.resolved ? "Reopen" : "Mark resolved") + "</button>" +
+            '<button type="button" data-act="delete" data-id="' + escapeHtml(n.id) + '">Delete<span class="sr-only"> note from ' + escapeHtml(n.name || "Anonymous") + "</span></button></div></div>";
         }).join("");
         notesList.querySelectorAll(".note-tools button").forEach(function (b) {
           b.addEventListener("click", function () { mutateNote(b.getAttribute("data-act"), b.getAttribute("data-id")); });
@@ -725,6 +779,7 @@
     }
 
     async function mutateNote(act, id) {
+      if (act === "delete" && !confirm("Delete this note for everyone? This can't be undone.")) return;
       var pass = getPass();
       if (!pass) { pass = prompt("Enter the team passcode to " + act + " this note:") || ""; if (!pass) return; }
       try {
@@ -738,19 +793,21 @@
       } catch (e) {}
     }
 
+    function closeDrawer() {
+      drawer.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.focus();
+    }
     fab.addEventListener("click", function () {
       var opening = drawer.hidden;
-      drawer.hidden = !opening;
-      fab.setAttribute("aria-expanded", opening ? "true" : "false");
-      if (opening) render();
+      if (!opening) { closeDrawer(); return; }
+      drawer.hidden = false;
+      fab.setAttribute("aria-expanded", "true");
+      render();
+      document.getElementById("notes-close").focus();
     });
-    document.getElementById("notes-close").addEventListener("click", function () {
-      drawer.hidden = true; fab.setAttribute("aria-expanded", "false");
-    });
-    document.querySelectorAll(".tab").forEach(function (t) {
-      t.addEventListener("click", function () {
-        setTimeout(function () { if (!drawer.hidden) render(); else updateCount(); }, 10);
-      });
+    document.getElementById("notes-close").addEventListener("click", closeDrawer);
+    drawer.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+    document.addEventListener("gibs:tabchange", function () {
+      if (!drawer.hidden) render(); else updateCount();
     });
 
     try { var sn = localStorage.getItem("gibs-notes-name"); if (sn) nameEl.value = sn; } catch (e) {}

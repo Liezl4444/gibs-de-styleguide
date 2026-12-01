@@ -3,18 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GIBS Brand & Content Style Guide — Instructional Design</title>
+<title>GIBS Brand & Content Style Guide: Instructional Design</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<template id="__bundler_thumbnail">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect width="400" height="400" fill="#002C77"/>
-  <rect x="120" y="120" width="160" height="160" rx="18" fill="#9BB33B"/>
-  <text x="200" y="232" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#002C77" text-anchor="middle">G</text>
-</svg>
-</template>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ============ MASTHEAD ============ -->
 <header class="masthead">
@@ -24,13 +18,13 @@
       <div class="brand-tag">Globally accredited, <b>proudly African.</b></div>
     </div>
     <h1>Brand &amp; Content Style Guide</h1>
-    <p class="lede">A working reference for the Instructional Design team — so every asset we build, from a callout box to an HTML interactive, sounds like GIBS, looks like GIBS, and works for every learner.</p>
+    <p class="lede">A working reference for the Instructional Design team, so every asset we build, from a callout box to an HTML interactive, sounds like GIBS, looks like GIBS, and works for every learner.</p>
   </div>
 </header>
 
 <!-- ============ MOBILE BAR ============ -->
 <div class="mobile-bar">
-  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open navigation">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open navigation">
     <span class="ham-bar"></span><span class="ham-bar"></span><span class="ham-bar"></span>
   </button>
   <span class="mobile-section-name" id="mobile-section-name">Overview</span>
@@ -40,22 +34,26 @@
 <!-- ============ PAGE BODY ============ -->
 <div class="page-body">
 
-  <nav class="sidenav" id="sidenav" role="tablist" aria-label="Style guide sections">
-    <div class="sidenav-head">GIBS Style Guide</div>
-    <button class="sidenav-item" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true"  style="--c:#002C77"><span class="nav-num">01</span><span class="nav-label">Overview</span></button>
-    <button class="sidenav-item" role="tab" id="t-voice"    aria-controls="p-voice"    aria-selected="false" style="--c:#007378"><span class="nav-num">02</span><span class="nav-label">Voice &amp; Tone</span></button>
-    <button class="sidenav-item" role="tab" id="t-writing"  aria-controls="p-writing"  aria-selected="false" style="--c:#326430"><span class="nav-num">03</span><span class="nav-label">Writing</span></button>
-    <button class="sidenav-item" role="tab" id="t-brand"    aria-controls="p-brand"    aria-selected="false" style="--c:#E4A024;--c-text:#7A4900"><span class="nav-num">04</span><span class="nav-label">Colour &amp; Type</span></button>
-    <button class="sidenav-item" role="tab" id="t-components" aria-controls="p-components" aria-selected="false" style="--c:#5C2F6F"><span class="nav-num">05</span><span class="nav-label">Components</span></button>
-    <button class="sidenav-item" role="tab" id="t-bb"       aria-controls="p-bb"       aria-selected="false" style="--c:#9BB33B;--c-text:#4A5E17"><span class="nav-num">06</span><span class="nav-label">BB Conventions</span></button>
-    <button class="sidenav-item" role="tab" id="t-access"   aria-controls="p-access"   aria-selected="false" style="--c:#9E191D"><span class="nav-num">07</span><span class="nav-label">Accessibility</span></button>
-    <button class="sidenav-item" role="tab" id="t-ai"       aria-controls="p-ai"       aria-selected="false" style="--c:#C9632F"><span class="nav-num">08</span><span class="nav-label">AI Assistant</span></button>
-    <button class="sidenav-item" role="tab" id="t-toolkit"   aria-controls="p-toolkit"   aria-selected="false" style="--c:#7B293D"><span class="nav-num">09</span><span class="nav-label">Toolkit</span></button>
-    <button class="sidenav-item" role="tab" id="t-templates" aria-controls="p-templates" aria-selected="false" style="--c:#001B4A"><span class="nav-num">10</span><span class="nav-label">Templates</span></button>
+  <nav class="sidenav" id="sidenav" aria-label="Style guide sections">
+    <button type="button" class="nav-close" id="nav-close" aria-label="Close navigation">&times;</button>
+    <div class="sidenav-head" aria-hidden="true">GIBS Style Guide</div>
+    <div role="tablist" aria-orientation="vertical" aria-label="Style guide sections">
+    <button type="button" class="sidenav-item" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0" style="--c:#002C77"><span class="nav-num" aria-hidden="true">01</span><span class="nav-label">Overview</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-governance" aria-controls="p-governance" aria-selected="false" tabindex="-1" style="--c:#001B4A"><span class="nav-num" aria-hidden="true">02</span><span class="nav-label">Standards &amp; Governance</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-voice" aria-controls="p-voice" aria-selected="false" tabindex="-1" style="--c:#007378"><span class="nav-num" aria-hidden="true">03</span><span class="nav-label">Voice &amp; Tone</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-writing" aria-controls="p-writing" aria-selected="false" tabindex="-1" style="--c:#326430"><span class="nav-num" aria-hidden="true">04</span><span class="nav-label">Writing</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-brand" aria-controls="p-brand" aria-selected="false" tabindex="-1" style="--c:#E4A024;--c-text:#7A4900"><span class="nav-num" aria-hidden="true">05</span><span class="nav-label">Colour &amp; Type</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-components" aria-controls="p-components" aria-selected="false" tabindex="-1" style="--c:#5C2F6F"><span class="nav-num" aria-hidden="true">06</span><span class="nav-label">Components</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-bb" aria-controls="p-bb" aria-selected="false" tabindex="-1" style="--c:#9BB33B;--c-text:#4A5E17"><span class="nav-num" aria-hidden="true">07</span><span class="nav-label">Aspire Conventions</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1" style="--c:#9E191D"><span class="nav-num" aria-hidden="true">08</span><span class="nav-label">Accessibility</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1" style="--c:#C9632F;--c-text:#A34E22"><span class="nav-num" aria-hidden="true">09</span><span class="nav-label">AI in Courses</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-toolkit" aria-controls="p-toolkit" aria-selected="false" tabindex="-1" style="--c:#7B293D"><span class="nav-num" aria-hidden="true">10</span><span class="nav-label">Toolkit</span></button>
+    <button type="button" class="sidenav-item" role="tab" id="t-templates" aria-controls="p-templates" aria-selected="false" tabindex="-1" style="--c:#001B4A"><span class="nav-num" aria-hidden="true">11</span><span class="nav-label">Templates</span></button>
+    </div>
   </nav>
 
   <div class="page-content">
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ============================================================
      01 · OVERVIEW
@@ -63,29 +61,29 @@
 <section class="panel active" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
   <div class="eyebrow">For the Instructional Design team</div>
   <h2>How we build, written down.</h2>
-  <p class="intro">This guide keeps our course assets consistent and accessible. When you're not sure how to write a callout, size an image, structure a module, or phrase a learning outcome — start here. It's a living document; if a rule is missing or wrong, flag it.</p>
+  <p class="intro">This guide keeps our course assets consistent and accessible. When you're not sure how to write a callout, caption an image, structure a module or phrase a learning outcome, start here. It sits alongside the GIBS Interactive Build Checklist and our SOPs: the guide sets voice, writing and brand; the checklist sets how HTML interactives are built; the SOPs set who approves what. See <a href="#governance" data-tab-link="t-governance">Standards &amp; Governance</a> for which document governs what. It's a living document; if a rule is missing or wrong, flag it in Team notes.</p>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>The four commitments</h3>
     <p class="sub">Every asset we generate should be able to answer "yes" to all four. They're the reason this guide exists.</p>
     <div class="grid cols-4">
       <div class="card commit" style="border-top-color:var(--blue)">
-        <span class="k">01 — Consistency</span>
+        <span class="k">01 · Consistency</span>
         <h4>On brand</h4>
         <p>One visual and verbal language across every course, so learners always know they're at GIBS.</p>
       </div>
       <div class="card commit" style="border-top-color:var(--teal)">
-        <span class="k">02 — UDL</span>
+        <span class="k">02 · UDL</span>
         <h4>Designed for all</h4>
-        <p>Universal Design for Learning: multiple ways to access, engage with, and act on content.</p>
+        <p>Universal Design for Learning (CAST UDL Guidelines 3.0): multiple ways to engage with, access and act on content.</p>
       </div>
       <div class="card commit" style="border-top-color:var(--green)">
-        <span class="k">03 — WCAG</span>
+        <span class="k">03 · WCAG</span>
         <h4>Accessible by default</h4>
-        <p>Meets WCAG 2.1 AA — contrast, alt text, keyboard, captions. Not an extra step; the baseline.</p>
+        <p>Meets WCAG 2.2 AA: contrast, alt text, keyboard, captions. Not an extra step; the baseline.</p>
       </div>
       <div class="card commit" style="border-top-color:var(--orange)">
-        <span class="k">04 — Structure</span>
+        <span class="k">04 · Structure</span>
         <h4>Cohesive courses</h4>
         <p>A predictable module rhythm so learners can navigate any course without relearning the layout.</p>
       </div>
@@ -96,11 +94,12 @@
     <h3><span class="dot" style="background:var(--lime)"></span>The golden rules</h3>
     <p class="sub">If you remember nothing else, remember these.</p>
     <ul class="check-list">
-      <li><span class="box">✓</span><div><b>Write warm and human, one consistent voice.</b> Speak to one learner, plainly, as a knowledgeable colleague would.<span class="d">Same register everywhere — academic content and interactive prompts alike.</span></div></li>
-      <li><span class="box">✓</span><div><b>Make it easy to act on.</b> Short sentences, clear steps, obvious next actions. If a learner can't tell what to do, rewrite it.</div></li>
-      <li><span class="box">✓</span><div><b>Accessible or it doesn't ship.</b> Alt text, captions, 4.5:1 contrast, logical headings, keyboard-operable interactives.</div></li>
-      <li><span class="box">✓</span><div><b>Use the system, don't reinvent it.</b> Brand colours, the type scale, the component patterns in this guide. Consistent beats clever.</div></li>
-      <li><span class="box">✓</span><div><b>UK / South African English.</b> organi<b>s</b>e, programme, colour, centre, -ise endings.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Write warm and human, one consistent voice.</b> Speak to one learner, plainly, as a knowledgeable colleague would.<span class="d">Same register everywhere: academic content and interactive prompts alike.</span></div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Make it easy to act on.</b> Short sentences, clear steps, obvious next actions. If a learner can't tell what to do, rewrite it.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Accessible or it doesn't ship.</b> Alt text and a visible caption on every figure, captions on video, 4.5:1 contrast, logical headings, keyboard-operable interactives.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Use the system, don't reinvent it.</b> Brand colours, the type scale, the component patterns in this guide. Consistent beats clever.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>UK / South African English, no em or en dashes.</b> organi<b>s</b>e, programme, colour, centre. Use a comma, full stop, colon or "and" instead of a long dash, and "to" for ranges (16 to 24px).</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Building HTML? The checklist governs.</b> Every HTML interactive is built and pre-flighted against the GIBS Interactive Build Checklist v6.<span class="d">Where this guide and the checklist differ on how an interactive is built, the checklist wins.</span></div></li>
     </ul>
   </div>
 
@@ -113,9 +112,13 @@
       <span class="pill">✕ passive voice</span>
       <span class="pill">✕ "delve / unlock / elevate / leverage"</span>
       <span class="pill">✕ "in today's fast-paced world"</span>
-      <span class="pill">✕ em-dash overload</span>
+      <span class="pill">✕ em or en dashes</span>
       <span class="pill">✕ vague instructions</span>
       <span class="pill">✕ poor contrast / missing alt text</span>
+      <span class="pill">✕ figures with no visible caption</span>
+      <span class="pill">✕ text baked into images</span>
+      <span class="pill">✕ undisclosed AI images</span>
+      <span class="pill">✕ AI-generated GIBS logos</span>
       <span class="pill">✕ emoji &amp; exclamation overload</span>
       <span class="pill">✕ Title Case on in-page headings &amp; body</span>
       <span class="pill">✕ inconsistent image sizes</span>
@@ -124,19 +127,114 @@
 </section>
 
 <!-- ============================================================
-     02 · VOICE & TONE
+     02 · STANDARDS & GOVERNANCE
+     ============================================================ -->
+<section class="panel" id="p-governance" role="tabpanel" aria-labelledby="t-governance">
+  <div class="eyebrow">Which document governs what</div>
+  <h2>Standards and governance.</h2>
+  <p class="intro">Digital Education works from a small family of standards. Each one has a job, and none of them repeats another: when a rule lives in two places, the copies drift apart. Use this page to find the document that owns your question, then follow that document.</p>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--blue)"></span>The document family</h3>
+    <p class="sub">What each document governs, who owns it and where it stands today.</p>
+    <div class="table-scroll" role="region" aria-labelledby="gov-doc-cap" tabindex="0">
+      <table class="gibs">
+        <caption id="gov-doc-cap">GIBS Digital Education standards and what each one governs.</caption>
+        <thead><tr><th scope="col">Document</th><th scope="col">Governs</th><th scope="col">Approval</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Brand &amp; Content Style Guide (this guide)</th><td>Voice, writing, capitalisation, numbers, brand application, Aspire naming conventions and template copy.</td><td>Standards Owner; rule changes signed off by the Digital Education Manager</td><td>v2.0, December 2026</td></tr>
+          <tr><th scope="row">GIBS Interactive Build Checklist</th><td>How every HTML interactive is built: file shape, opening patterns, figures, AI-image presentation, accessibility (WCAG 2.2 AA), UDL, print and persistence tiers, pre-flight.</td><td>Standards Owner; signed off by the Digital Education Manager</td><td>v6, 29 November 2026 (updated 1 December 2026)</td></tr>
+          <tr><th scope="row">SOP 00</th><td>The SOP suite itself: the SOP register, template, versioning and the June and December review.</td><td>Digital Education Manager</td><td>In force</td></tr>
+          <tr><th scope="row">SOP 15 and the AI Learning Bot Build Standard v1.1</th><td>AI learning bots and course mentors: triage, the three gates, the bot register, monitoring and decommissioning.</td><td>Governance Owner, Academic Owner, Learning Innovation Lead</td><td>v1.0; Governance Owner role still to be named</td></tr>
+          <tr><th scope="row">SOP 16: AI-Generated Images in Course Materials</th><td>When an AI image may be used in any course material (HTML, Aspire pages, slides, guides, PDFs), review, records and faculty approval.</td><td>Digital Education Manager</td><td><b>Draft, awaiting sign-off</b></td></tr>
+          <tr><th scope="row">FAC-G001 and the 2026 Use of LLMs in Assessments Policy</th><td>What learners may do with generative AI in assessments, and how AI use is referenced.</td><td>Faculty (institutional)</td><td>Institutional policy</td></tr>
+          <tr><th scope="row">Guidelines for the Use of Copyrighted Materials and AI in Course Development</th><td>Copyright and third-party content in course development. Questions go to Info Central (iccopyright@gibs.co.za).</td><td>Institutional</td><td>Institutional guideline</td></tr>
+          <tr><th scope="row">DE Gen3 Course Framework and Course Guidelines v1.0</th><td>The course design standard: module rhythm, outcomes, course structure.</td><td>Digital Education</td><td>In force</td></tr>
+          <tr><th scope="row">GIBS Brand CI Guide</th><td>Colour values, the GIBS signature and logo files, licensed typefaces.</td><td>Marketing (institutional)</td><td>Source of all hex values and logo files</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--teal)"></span>When two documents disagree</h3>
+    <div class="callout key">
+      <div class="glyph" aria-hidden="true">★</div>
+      <div class="body"><div class="ttl">Order of precedence</div>
+        <ol class="plain-ol">
+          <li><b>Institutional policy and guidelines</b> (FAC-G001, the LLM assessment policy, the copyright guidelines, the Brand CI Guide) set the outer limits.</li>
+          <li><b>SOPs</b> decide process: who approves, what is recorded, when something may be used at all.</li>
+          <li><b>The Interactive Build Checklist v6</b> decides how an HTML interactive is built. Where it and this guide differ on a build question, the checklist governs.</li>
+          <li><b>This guide</b> decides voice, writing and how the brand is applied.</li>
+        </ol>
+        <p class="small-note">If you find a conflict, don't quietly pick one. Flag it in Team notes on this tab so the Standards Owner can fix the document that is wrong.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--green)"></span>Which process do I follow?</h3>
+    <p class="sub">Start from what you're making.</p>
+    <div class="table-scroll" role="region" aria-labelledby="gov-route-cap" tabindex="0">
+      <table class="gibs">
+        <caption id="gov-route-cap">The standard to follow for each kind of work.</caption>
+        <thead><tr><th scope="col">I am…</th><th scope="col">Follow</th><th scope="col">Before it goes live</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Building an HTML interactive</th><td>Interactive Build Checklist v6</td><td>Section 15 pre-flight, tested in an Aspire course shell</td></tr>
+          <tr><th scope="row">Pasting a formatted content block into an Aspire page</th><td>Checklist v6, section 2 (content blocks) and this guide's callout patterns</td><td>Pre-flight items that apply; no skip link or second <code>&lt;main&gt;</code></td></tr>
+          <tr><th scope="row">Using an AI-generated image anywhere</th><td>SOP 16 (draft) and checklist v6, section 2 (AI-generated images)</td><td>Disclosure line, human-checked alt text, record logged, faculty approval</td></tr>
+          <tr><th scope="row">Building an AI bot or course mentor</th><td>SOP 15 and the AI Learning Bot Build Standard v1.1</td><td>Gates 1, 2 and 3 signed; entry in the bot register</td></tr>
+          <tr><th scope="row">Writing AI guidance for an assessment</th><td>FAC-G001 and the LLM assessment policy</td><td>Course outline Gen AI statement matches the activity</td></tr>
+          <tr><th scope="row">Using third-party text, images or video</th><td>Copyright and AI guidelines</td><td>Permission position recorded; questions to Info Central</td></tr>
+          <tr><th scope="row">Proposing a new reusable component</th><td>Component governance (Templates tab)</td><td>Meets checklist v6 and is approved before reuse</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--purple)"></span>Roles</h3>
+    <div class="grid cols-2">
+      <div class="card role-card"><h4>Standards Owner</h4><p>The Learning Innovation Lead. Owns this guide, the Build Checklist and SOPs 15 and 16. Keeps them consistent with each other and logs every change.</p></div>
+      <div class="card role-card"><h4>Digital Education Manager</h4><p>Signs off new versions of the guide and checklist, and new or changed SOPs, under SOP 00.</p></div>
+      <div class="card role-card"><h4>Learning Designers</h4><p>Apply the standards, run the pre-flight check and raise exceptions rather than absorbing them.</p></div>
+      <div class="card role-card"><h4>Academic Owner (faculty)</h4><p>Approves the content they own: bot system prompts at SOP 15 Gate 2 and every AI image in their course under SOP 16.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--orange)"></span>Exceptions and changes</h3>
+    <ul class="check-list">
+      <li><span class="box" aria-hidden="true">✓</span><div><b>No silent exceptions.</b> If a rule genuinely can't be met, record it as a known, dated exception with a reason and an owner. An unrecorded shortcut becomes the next person's standard.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Corrections that don't change a rule</b> (a typo, a broken example) are fixed in place and noted in the version history below.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>New or changed rules</b> go into a new version, signed off by the Digital Education Manager and recorded in the SOP 00 register.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Every standard is reviewed in June and December</b> alongside the SOP 00 register review.</div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--maroon)"></span>Version history of this guide</h3>
+    <div class="card">
+      <p><b>v2.0, 1 December 2026.</b> Aligned with Interactive Build Checklist v6 and SOPs 15 and 16. Added this Standards &amp; Governance tab. Accessibility target raised to WCAG 2.2 AA; UDL reference updated to CAST UDL 3.0. Blackboard Ultra renamed Aspire throughout. Added the figure standard (title box, caption box, visible caption) and AI-generated image rules. Replaced the 3D flip card with an accessible reveal card. Rebuilt the accordion and tab demos to the checklist patterns. Added the print and persistence tiers and the standard notice wordings. Brought the custom callout and palette roles into line with the locked palette. Rewrote the AI Assistant tab around SOP 15. Removed every em and en dash. Fixed the guide's own contrast, focus and keyboard issues.</p>
+      <p style="margin:0"><b>v1.0, June 2026.</b> First release.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 · VOICE & TONE
      ============================================================ -->
 <section class="panel" id="p-voice" role="tabpanel" aria-labelledby="t-voice">
   <div class="eyebrow">How GIBS sounds</div>
   <h2>Warm, human, and one voice throughout.</h2>
-  <p class="intro">Our learners are capable, busy professionals. We write to them as a sharp, generous colleague would — confident in the substance, warm in the delivery. The same voice carries from a module introduction to a flip-card prompt.</p>
+  <p class="intro">Our learners are capable, busy professionals. We write to them as a sharp, generous colleague would: confident in the substance, warm in the delivery. The same voice carries from a module introduction to a flip-card prompt.</p>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--teal)"></span>The mission underneath the words</h3>
     <p class="sub">Every asset, however small, is in service of this.</p>
     <div class="card">
       <div class="pquote">
-        <p class="q">We significantly improve responsible individual and organisational performance — proudly African, globally relevant.</p>
+        <p class="q">We significantly improve responsible individual and organisational performance: proudly African, globally relevant.</p>
         <div class="cite">GIBS purpose<span>The thread that should run beneath every course we design.</span></div>
       </div>
     </div>
@@ -144,7 +242,7 @@
 
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>Voice traits</h3>
-    <p class="sub">Five qualities. Hold them in tension — warm <em>and</em> credible, plain <em>and</em> rigorous.</p>
+    <p class="sub">Five qualities. Hold them in tension: warm <em>and</em> credible, plain <em>and</em> rigorous.</p>
     <div class="grid cols-3">
       <div class="card"><h4 style="font-size:18px">Warm &amp; human</h4><p style="font-size:15px;color:var(--ink-soft);margin:0">Speak to one person. Use "you". Sound like a real colleague, never a policy document.</p></div>
       <div class="card"><h4 style="font-size:18px">Clear &amp; direct</h4><p style="font-size:15px;color:var(--ink-soft);margin:0">Lead with the point. Short sentences. Plain words over impressive ones.</p></div>
@@ -159,21 +257,21 @@
     <p class="sub">Same meaning, right register.</p>
     <div class="dd">
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Off voice</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Off voice</div>
         <p class="ex muted">"It is imperative that participants leverage the aforementioned frameworks to optimise organisational synergies in today's fast-paced business landscape."</p>
       </div>
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>On voice</div>
-        <p class="ex">"Use these three frameworks to find where your team is duplicating effort — and where it's missing it."</p>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>On voice</div>
+        <p class="ex">"Use these three frameworks to find where your team is duplicating effort, and where it's missing it."</p>
       </div>
     </div>
     <div class="dd" style="margin-top:18px">
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Off voice</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Off voice</div>
         <p class="ex muted">"Learners are required to complete the assessment." <br><em style="font-size:13px">Cold, passive, institutional.</em></p>
       </div>
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>On voice</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>On voice</div>
         <p class="ex">"You'll finish this module with a short scenario to apply what you've learned. It takes about ten minutes."</p>
       </div>
     </div>
@@ -181,16 +279,16 @@
 
   <div class="section">
     <h3><span class="dot" style="background:var(--orange)"></span>Tone holds steady</h3>
-    <p class="sub">We chose one consistent tone — don't swing formal for theory and chatty for activities.</p>
+    <p class="sub">We chose one consistent tone. Don't swing formal for theory and chatty for activities.</p>
     <div class="callout reflect">
-      <div class="glyph">i</div>
+      <div class="glyph" aria-hidden="true">i</div>
       <div class="body"><div class="ttl">One register, calibrated</div><p>Stay warm and plain throughout. The <em>energy</em> can lift slightly for prompts and encouragement, but the voice never changes character. No corporate stiffness in the lectures; no over-familiar slang in the activities.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     03 · WRITING
+     04 · WRITING
      ============================================================ -->
 <section class="panel" id="p-writing" role="tabpanel" aria-labelledby="t-writing">
   <div class="eyebrow">Plain language mechanics</div>
@@ -200,27 +298,28 @@
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>Core writing rules</h3>
     <ul class="check-list">
-      <li><span class="box">✓</span><div><b>One idea per paragraph; 2–4 sentences.</b> Break up anything longer. White space is a feature.</div></li>
-      <li><span class="box">✓</span><div><b>Active voice.</b> "Review the case study" — not "the case study should be reviewed".</div></li>
-      <li><span class="box">✓</span><div><b>Front-load the point.</b> Say what matters in the first sentence, then explain.</div></li>
-      <li><span class="box">✓</span><div><b>Plain words.</b> "use" not "utilise", "help" not "facilitate", "about" not "with regard to".</div></li>
-      <li><span class="box">✓</span><div><b>Define terms once, then stay consistent.</b> Don't call it a "module" here and a "unit" there.</div></li>
-      <li><span class="box">✓</span><div><b>Capitalise by role, not by habit.</b> Title Case for course, module and page titles; sentence case for in-page headings and body. See the convention below.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>One idea per paragraph; 2 to 4 sentences.</b> Break up anything longer. White space is a feature.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>No em or en dashes.</b> Not to join clauses, not in headings, not in AI-drafted copy. A comma, full stop, colon or "and" does the job.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Active voice.</b> "Review the case study", not "the case study should be reviewed".</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Front-load the point.</b> Say what matters in the first sentence, then explain.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Plain words.</b> "use" not "utilise", "help" not "facilitate", "about" not "with regard to".</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Define terms once, then stay consistent.</b> Don't call it a "module" here and a "unit" there.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Capitalise by role, not by habit.</b> Title Case for course, module and page titles; sentence case for in-page headings and body. See the convention below.</div></li>
     </ul>
   </div>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--teal)"></span>Capitalisation convention</h3>
-    <p class="sub">A consistent, defensible rule for Blackboard Ultra courses — grounded in WCAG heading clarity (2.4.6), UDL readability, and recognised style terminology.</p>
+    <p class="sub">A consistent, defensible rule for Aspire courses, grounded in WCAG heading clarity (2.4.6), UDL readability, and recognised style terminology.</p>
 
     <div class="callout key" style="margin-bottom:20px">
-      <div class="glyph">★</div>
-      <div class="body"><div class="ttl">The rule</div><p>Use <b>Title Case</b> for formal course and page identifiers — course banners, learning modules, page titles and Blackboard's <b>Title</b> style. Use <b>sentence case</b> for the instructional hierarchy inside a page — <b>Header</b>, <b>Subheader</b> and <b>Paragraph</b>.</p></div>
+      <div class="glyph" aria-hidden="true">★</div>
+      <div class="body"><div class="ttl">The rule</div><p>Use <b>Title Case</b> for formal course and page identifiers: course banners, learning modules, page titles and Aspire's <b>Title</b> style. Use <b>sentence case</b> for the instructional hierarchy inside a page: <b>Header</b>, <b>Subheader</b> and <b>Paragraph</b>.</p></div>
     </div>
 
     <table class="gibs">
-      <caption>Capitalisation by course element (Blackboard Ultra).</caption>
-      <thead><tr><th scope="col">Course element</th><th scope="col">Blackboard style</th><th scope="col">Case</th><th scope="col">Example</th></tr></thead>
+      <caption>Capitalisation by course element (Aspire).</caption>
+      <thead><tr><th scope="col">Course element</th><th scope="col">Aspire style</th><th scope="col">Case</th><th scope="col">Example</th></tr></thead>
       <tbody>
         <tr><td>Course banner</td><td>Programme-level title</td><td><b>Title Case</b></td><td>Business Finance for Managers (PMD 71 Online 2026)</td></tr>
         <tr><td>Learning module</td><td>Major container</td><td><b>Title Case</b></td><td>Course Introduction</td></tr>
@@ -233,19 +332,19 @@
     </table>
 
     <div class="callout warn" style="margin-top:20px">
-      <div class="glyph">!</div>
-      <div class="body"><div class="ttl">Use the levels in order — not by looks</div><p>Choose Title, Header or Subheader for what it <em>is</em> in the structure, never for how it looks: <b>Title → Header → Subheader → Paragraph</b>. Don't skip a level (for example, Title straight to Subheader). Screen-reader and keyboard users navigate by this structure.</p></div>
+      <div class="glyph" aria-hidden="true">!</div>
+      <div class="body"><div class="ttl">Use the levels in order, not by looks</div><p>Choose Title, Header or Subheader for what it <em>is</em> in the structure, never for how it looks: <b>Title → Header → Subheader → Paragraph</b>. Don't skip a level (for example, Title straight to Subheader). Screen-reader and keyboard users navigate by this structure.</p></div>
     </div>
 
-    <p class="sub" style="margin-top:18px">Say “<b>Title Case</b>” and “<b>sentence case</b>” — avoid “Capital Case”, which gets misread as ALL CAPS. “GIBS” is always all caps; use <b>bold</b> for emphasis, never ALL CAPS.</p>
+    <p class="sub" style="margin-top:18px">Say “<b>Title Case</b>” and “<b>sentence case</b>”. Avoid “Capital Case”, which gets misread as ALL CAPS. “GIBS” is always all caps; use <b>bold</b> for emphasis, never ALL CAPS.</p>
   </div>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--orange)"></span>Numbers &amp; currency</h3>
-    <p class="sub">Based on APA-style number usage, adapted for South African / British formatting. Numerals scan faster in instructions, rubrics and LMS navigation — so learning-design values lean numeric.</p>
+    <p class="sub">Based on APA-style number usage, adapted for South African / British formatting. Numerals scan faster in instructions, rubrics and LMS navigation, so learning-design values lean numeric.</p>
 
     <div class="callout key" style="margin-bottom:20px">
-      <div class="glyph">★</div>
+      <div class="glyph" aria-hidden="true">★</div>
       <div class="body"><div class="ttl">The rule</div><p>Spell out <b>one to nine</b> in general prose; use numerals for <b>10 and above</b>. Always use numerals for measurements, marks, percentages, dates, times, ages, numbered steps, module/topic numbers and currency. For rand, put the symbol before the number and use a <b>space</b> as the thousands separator: <b>R100 000</b>, not R100,000.</p></div>
     </div>
 
@@ -263,31 +362,32 @@
         <tr><td>Thousands separator</td><td>Space, not comma</td><td>25 000 learners</td></tr>
         <tr><td>Decimals</td><td>Comma decimal</td><td>3,5 hours · R99,95</td></tr>
         <tr><td>Start of a sentence</td><td>Spell out or rewrite</td><td>Twenty learners… / A total of 20 learners…</td></tr>
+        <tr><td>Ranges</td><td>"to", never a dash</td><td>2 to 4 sentences · 16 to 24px · 8 to 10 June</td></tr>
       </tbody>
     </table>
 
     <div class="callout warn" style="margin-top:20px">
-      <div class="glyph">!</div>
-      <div class="body"><div class="ttl">Below 10? Still use numerals when it's a value</div><p>Use figures for any measurement, mark, percentage, date, time, age, step or sequence — even under 10: <b>3 attempts</b>, <b>5 marks</b>, <b>2 hours</b>, <b>5 pm</b>, <b>Topic 4</b>, <b>7 out of 10</b>.</p></div>
+      <div class="glyph" aria-hidden="true">!</div>
+      <div class="body"><div class="ttl">Below 10? Still use numerals when it's a value</div><p>Use figures for any measurement, mark, percentage, date, time, age, step or sequence, even under 10: <b>3 attempts</b>, <b>5 marks</b>, <b>2 hours</b>, <b>5 pm</b>, <b>Topic 4</b>, <b>7 out of 10</b>.</p></div>
     </div>
 
     <div class="dd" style="margin-top:20px">
-      <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>Do</div><p class="ex">This assessment is worth <b>30 marks</b>. You'll complete <b>three</b> reflection activities and <b>10</b> questions. The budget is <b>R100 000</b>; revenue was <b>R4 million</b>.</p></div>
-      <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>Don't</div><p class="ex muted">This assessment is worth <b>thirty marks</b>. You'll complete <b>3</b> reflection activities. The budget is <b>R100,000</b>; revenue was <b>R4-million</b>.</p></div>
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Do</div><p class="ex">This assessment is worth <b>30 marks</b>. You'll complete <b>three</b> reflection activities and <b>10</b> questions. The budget is <b>R100 000</b>; revenue was <b>R4 million</b>.</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Don't</div><p class="ex muted">This assessment is worth <b>thirty marks</b>. You'll complete <b>3</b> reflection activities. The budget is <b>R100,000</b>; revenue was <b>R4-million</b>.</p></div>
     </div>
   </div>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--lime)"></span>Bullets &amp; numbered lists</h3>
-    <p class="sub">Lists clarify structure — they never decorate. The choice between bullets and numbers is a content decision, not a visual one.</p>
+    <p class="sub">Lists clarify structure; they never decorate. The choice between bullets and numbers is a content decision, not a visual one.</p>
 
     <div class="grid cols-2" style="margin-bottom:22px">
       <div class="callout key" style="margin:0">
-        <div class="glyph">1</div>
+        <div class="glyph" aria-hidden="true">1</div>
         <div class="body"><div class="ttl">Use a numbered list when…</div><p>The items need to be followed in order, completed as steps, referenced later, mapped to an assessment, or counted. The number is meaningful.</p></div>
       </div>
       <div class="callout info" style="margin:0">
-        <div class="glyph">•</div>
+        <div class="glyph" aria-hidden="true">•</div>
         <div class="body"><div class="ttl">Use a bulleted list when…</div><p>The items are related but the order does not matter. You could swap them around without changing the meaning.</p></div>
       </div>
     </div>
@@ -296,7 +396,7 @@
       <caption>Bullets vs numbers by course element.</caption>
       <thead><tr><th scope="col">Course element</th><th scope="col">List type</th><th scope="col">Why</th></tr></thead>
       <tbody>
-        <tr><td>Course outcomes</td><td><b>Numbered (CO1, CO2…)</b></td><td>Must be referenceable — mapped to assessments and rubrics</td></tr>
+        <tr><td>Course outcomes</td><td><b>Numbered (CO1, CO2…)</b></td><td>Must be referenceable: mapped to assessments and rubrics</td></tr>
         <tr><td>Topic outcomes</td><td><b>Numbered (TO1, TO2…)</b></td><td>Map to lesson activities, assessment criteria and course outcomes</td></tr>
         <tr><td>Assessment instructions</td><td><b>Numbered</b></td><td>Learners follow steps in sequence</td></tr>
         <tr><td>Process steps</td><td><b>Numbered</b></td><td>Order matters</td></tr>
@@ -310,7 +410,7 @@
 
     <div class="grid cols-2" style="margin-top:22px">
       <div class="card">
-        <h4 style="font-size:16px;margin-bottom:10px">Course outcomes — CO format</h4>
+        <h4 style="font-size:16px;margin-bottom:10px">Course outcomes: CO format</h4>
         <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 12px">Number with a <b>CO</b> label so outcomes can be referenced in assessments, rubrics and quality reviews.</p>
         <div style="font-size:14px;line-height:2.1;font-family:var(--mono);color:var(--ink)">
           <div><b style="color:var(--blue)">CO1.</b> Explain the role of financial information in decision-making.</div>
@@ -319,7 +419,7 @@
         </div>
       </div>
       <div class="card">
-        <h4 style="font-size:16px;margin-bottom:10px">Topic outcomes — TO format</h4>
+        <h4 style="font-size:16px;margin-bottom:10px">Topic outcomes: TO format</h4>
         <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 12px">Number topic outcomes with a <b>TO</b> label so they map back to course outcomes and forward to lesson activities.</p>
         <div style="font-size:14px;line-height:2.1;font-family:var(--mono);color:var(--ink)">
           <div><b style="color:var(--teal)">TO1.</b> Describe the purpose of an income statement.</div>
@@ -342,13 +442,13 @@
     </table>
 
     <div class="callout warn" style="margin-top:22px">
-      <div class="glyph">!</div>
-      <div class="body"><div class="ttl">Never create fake lists</div><p>Do not type dashes, asterisks or numbers on separate lines to simulate a list. Use the <b>built-in list tool</b> in Blackboard, Word, Rise, Storyline or HTML. Properly marked-up lists are announced and navigated by screen readers; visually formatted symbol lists are not.</p></div>
+      <div class="glyph" aria-hidden="true">!</div>
+      <div class="body"><div class="ttl">Never create fake lists</div><p>Do not type dashes, asterisks or numbers on separate lines to simulate a list. Use the <b>built-in list tool</b> in Aspire, Word, Rise, Storyline or HTML. Properly marked-up lists are announced and navigated by screen readers; visually formatted symbol lists are not.</p></div>
     </div>
 
     <div class="dd" style="margin-top:20px">
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>Do — right list for the right purpose</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Do: right list for the right purpose</div>
         <p class="ex" style="font-weight:700;margin-bottom:4px">To complete this activity:</p>
         <p class="ex">1. Read the case study.</p>
         <p class="ex">2. Identify the key business issue.</p>
@@ -359,12 +459,12 @@
         <p class="ex">• your notes from Topic 2</p>
       </div>
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Don't — wrong list type or fake list</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Don't: wrong list type or fake list</div>
         <p class="ex muted" style="font-weight:700;margin-bottom:4px">Steps: <span style="font-style:italic;font-weight:400">(bullets used for ordered steps)</span></p>
         <p class="ex muted">• Read the case study</p>
         <p class="ex muted">• Identify the issue</p>
         <p class="ex muted">• Post your response</p>
-        <p class="ex muted" style="font-weight:700;margin:12px 0 4px">Resources: <span style="font-style:italic;font-weight:400">(fake list — typed symbols)</span></p>
+        <p class="ex muted" style="font-weight:700;margin:12px 0 4px">Resources: <span style="font-style:italic;font-weight:400">(fake list: typed symbols)</span></p>
         <p class="ex muted">- the case study</p>
         <p class="ex muted">- your calculator</p>
         <p class="ex muted">- your notes</p>
@@ -372,7 +472,7 @@
     </div>
 
     <div class="callout info" style="margin-top:20px">
-      <div class="glyph">i</div>
+      <div class="glyph" aria-hidden="true">i</div>
       <div class="body"><div class="ttl">Keep list items parallel</div><p>If one item starts with a verb, all items start with a verb. If one item is a full sentence, all are full sentences. If a list exceeds seven items, consider grouping under subheadings or splitting the content into smaller sections.</p></div>
     </div>
   </div>
@@ -382,11 +482,11 @@
     <p class="sub">Generated drafts lean on these. Find and replace them before anything ships.</p>
     <div class="dd">
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Cut these</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Cut these</div>
         <p class="ex muted">delve, unlock, elevate, leverage, harness, navigate the landscape, "in today's fast-paced world", "it's important to note that", "more than ever", "the world of…", "let's dive in", endless em-dashes, three-item lists of everything.</p>
       </div>
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>Write instead</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Write instead</div>
         <p class="ex">Say the concrete thing. "Use" not "leverage". "Look at" not "delve into". Open with the actual point, not a throat-clearing preamble. Vary your sentence rhythm.</p>
       </div>
     </div>
@@ -396,11 +496,11 @@
     <h3><span class="dot" style="background:var(--green)"></span>Walls of text, fixed</h3>
     <div class="dd">
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Wall of text</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Wall of text</div>
         <p class="ex muted">"In order to effectively manage organisational change it is necessary to consider a multitude of factors including but not limited to stakeholder alignment, communication strategy, resource allocation, and the cultural readiness of the organisation, all of which must be carefully balanced…"</p>
       </div>
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>Scannable</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Scannable</div>
         <p class="ex">Managing change well comes down to four things:</p>
         <p class="ex" style="margin-top:6px">• Aligning stakeholders<br>• A clear communication plan<br>• The right resources<br>• A culture that's ready</p>
       </div>
@@ -415,14 +515,15 @@
         <p style="font-size:14.5px;color:var(--ink-soft);margin:0">
           UK / SA English: organi<b>s</b>e, programme, colour, behaviour, centre.<br>
           One space after full stops. Serial comma only to avoid ambiguity.<br>
-          Numbers: spell out one–nine, numerals from 10. Use R for rand (R5 000).<br>
-          Dates: 8 June 2026. Don't overuse em-dashes — a comma or full stop usually works.
+          Numbers: spell out one to nine, numerals from 10. Use R for rand (R5 000).<br>
+          Dates: 8 June 2026. Ranges use "to": 16 to 24px, 2 to 4 sentences.<br>
+          <b>No em or en dashes</b>, in anything we write or any AI tool drafts for us. Use a comma, full stop, colon or "and".
         </p>
       </div>
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:10px">Capitalisation</h4>
         <p style="font-size:14.5px;color:var(--ink-soft);margin:0">
-          Title Case for course, module and page titles (Blackboard's Title style).<br>
+          Title Case for course, module and page titles (Aspire's Title style).<br>
           Sentence case for Header, Subheader, body, buttons and labels.<br>
           Use the heading levels in structural order; don't skip a level.<br>
           "GIBS" is always all caps. Emphasis is <b>bold</b>, never ALL CAPS.
@@ -433,26 +534,26 @@
 </section>
 
 <!-- ============================================================
-     04 · COLOUR & TYPE
+     05 · COLOUR & TYPE
      ============================================================ -->
 <section class="panel" id="p-brand" role="tabpanel" aria-labelledby="t-brand">
   <div class="eyebrow">From the GIBS CI guide</div>
   <h2>Colour &amp; type, applied.</h2>
-  <p class="intro">The palette and type system are fixed by the brand. Your job is to apply them consistently — and always with enough contrast to stay readable.</p>
+  <p class="intro">The palette and type system are fixed by the brand. Your job is to apply them consistently, and always with enough contrast to stay readable.</p>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>Primary palette</h3>
     <p class="sub">GIBS Blue leads. Black and white do the heavy lifting for text and space.</p>
     <div class="grid cols-3">
-      <div class="swatch"><div class="chip" style="background:#002C77"></div><div class="meta"><div class="name">GIBS Blue</div><div class="use">Primary — headings, structure, key UI</div><div class="hex">#002C77 · PMS 288C</div></div></div>
-      <div class="swatch"><div class="chip" style="background:#111317"></div><div class="meta"><div class="name">Black</div><div class="use">Body text</div><div class="hex">#000000 · Process Black</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#002C77"></div><div class="meta"><div class="name">GIBS Blue</div><div class="use">Primary: headings, structure, key UI</div><div class="hex">#002C77 · PMS 288C</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#000000"></div><div class="meta"><div class="name">Black</div><div class="use">Print body text. In HTML interactives, body text is ink #1a1a1a</div><div class="hex">#000000 · Process Black</div></div></div>
       <div class="swatch"><div class="chip" style="background:#fff;border-bottom:1px solid var(--line)"></div><div class="meta"><div class="name">White</div><div class="use">Backgrounds, space</div><div class="hex">#FFFFFF</div></div></div>
     </div>
   </div>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--orange)"></span>Programme &amp; accent palette</h3>
-    <p class="sub">Each programme category owns a colour. Use them to code sections and callouts — never decoratively, never two strong accents fighting in one view.</p>
+    <p class="sub">Each programme category owns a colour. Use them to code sections and callouts, never decoratively, never two strong accents fighting in one view.</p>
     <div class="grid cols-4">
       <div class="swatch"><div class="chip" style="background:#326430"></div><div class="meta"><div class="name">Green</div><div class="use">Forums &amp; conferences</div><div class="hex">#326430</div></div></div>
       <div class="swatch"><div class="chip" style="background:#9BB33B"></div><div class="meta"><div class="name">Lime</div><div class="use">Masterclasses</div><div class="hex">#9BB33B</div></div></div>
@@ -462,18 +563,50 @@
       <div class="swatch"><div class="chip" style="background:#5C2F6F"></div><div class="meta"><div class="name">Purple</div><div class="use">Personal effectiveness</div><div class="hex">#5C2F6F</div></div></div>
       <div class="swatch"><div class="chip" style="background:#007378"></div><div class="meta"><div class="name">Teal</div><div class="use">Digitisation &amp; corporate</div><div class="hex">#007378</div></div></div>
       <div class="swatch"><div class="chip" style="background:#E4A024"></div><div class="meta"><div class="name">Yellow</div><div class="use">Marketing &amp; sales</div><div class="hex">#E4A024</div></div></div>
-      <div class="swatch"><div class="chip" style="background:#E3D4B7"></div><div class="meta"><div class="name">Linen</div><div class="use">Neutral filler — sparingly</div><div class="hex">#E3D4B7</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E3D4B7"></div><div class="meta"><div class="name">Linen</div><div class="use">Neutral filler, sparingly</div><div class="hex">#E3D4B7</div></div></div>
       <div class="swatch"><div class="chip" style="background:#A4A9A8"></div><div class="meta"><div class="name">Grey</div><div class="use">Extended courses, dividers</div><div class="hex">#A4A9A8</div></div></div>
     </div>
     <div class="callout warn" style="margin-top:20px">
-      <div class="glyph">!</div>
-      <div class="body"><div class="ttl">Contrast first</div><p>Lime and Yellow are too light for white text or small text on white. Use them as fills behind dark text, or as accents — never as body-text colour. Check every pairing hits 4.5:1.</p></div>
+      <div class="glyph" aria-hidden="true">!</div>
+      <div class="body"><div class="ttl">Contrast first</div><p>Lime (2.4:1), Yellow (2.3:1) and Grey (2.4:1) are too light for text on white. Orange fails too, at about 3.96:1, and so does white text on an orange fill. Use these as borders, bars or light tint fills behind ink-coloured text, never as text colour. Check every pairing hits 4.5:1.</p></div>
     </div>
   </div>
 
   <div class="section">
+    <h3><span class="dot" style="background:var(--purple)"></span>Colour roles in HTML interactives</h3>
+    <p class="sub">The hex values come from the Brand CI Guide. Digital Education assigns their learning-design roles, set out in section 5 of the Interactive Build Checklist v6. In an interactive, these roles are rules, not style choices.</p>
+    <div class="table-scroll" role="region" aria-labelledby="roles-cap" tabindex="0">
+      <table class="gibs">
+        <caption id="roles-cap">Locked palette and learning-design roles for HTML interactives (Checklist v6, section 5).</caption>
+        <thead><tr><th scope="col">Token</th><th scope="col">Hex</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:#002c77" aria-hidden="true"></span><code>--blue</code></td><td>#002c77</td><td>Primary: hero panels, default buttons, headings</td></tr>
+          <tr><td><span class="sw" style="background:#007378" aria-hidden="true"></span><code>--teal</code></td><td>#007378</td><td>Focus rings, content-block headings, accents</td></tr>
+          <tr><td><span class="sw" style="background:#5c2f6f" aria-hidden="true"></span><code>--purple</code></td><td>#5c2f6f</td><td>Accent, third phase of a sequence, Tier 3 input fields</td></tr>
+          <tr><td><span class="sw" style="background:#c9632f" aria-hidden="true"></span><code>--orange</code></td><td>#c9632f</td><td>Accent and calls to action, as a border or tint only (never text)</td></tr>
+          <tr><td><span class="sw" style="background:#7b293d" aria-hidden="true"></span><code>--maroon</code></td><td>#7b293d</td><td>Secondary accent, used moderately; never dominant, never a generic warning</td></tr>
+          <tr><td><span class="sw" style="background:#326430" aria-hidden="true"></span><code>--green</code></td><td>#326430</td><td><b>Reserved:</b> affirmative states only (correct, complete)</td></tr>
+          <tr><td><span class="sw" style="background:#1a1a1a" aria-hidden="true"></span><code>--ink</code></td><td>#1a1a1a</td><td>Body text</td></tr>
+          <tr><td><span class="sw" style="background:rgba(0,44,119,.62)" aria-hidden="true"></span><code>--muted</code></td><td>rgba(0,44,119,.62)</td><td>Secondary text: a tint of blue, not a new hex</td></tr>
+          <tr><td><span class="sw" style="background:#9bb33b" aria-hidden="true"></span><code>--lime</code></td><td>#9bb33b</td><td><b>Reserved:</b> cross-column arrows only</td></tr>
+          <tr><td><span class="sw" style="background:#9e191d" aria-hidden="true"></span><code>--red</code></td><td>#9e191d</td><td>True error or danger states only</td></tr>
+          <tr><td><span class="sw" style="background:#e4a024" aria-hidden="true"></span><code>--yellow</code></td><td>#e4a024</td><td>True caution or warning states only</td></tr>
+          <tr><td><span class="sw" style="background:#e3d4b7" aria-hidden="true"></span><code>--linen</code></td><td>#e3d4b7</td><td>Decorative background tint, sparingly</td></tr>
+          <tr><td><span class="sw" style="background:#a4a9a8" aria-hidden="true"></span><code>--grey</code></td><td>#a4a9a8</td><td>Neutral accent (never #6b7280 or an invented grey)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="check-list" style="margin-top:18px">
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Define the tokens inside <code>.gibs-interactive</code>, never on <code>:root</code>.</b> Backgrounds, borders and muted text are rgba() tints of these, never new hex values.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>One colour per concept,</b> carried through the visual, heading, border and badge, across every file in a suite.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Three-stage sequences run blue, then teal, then purple.</b></div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Colour never carries meaning alone.</b> Pair it with a text label, an icon or a pattern.</div></li>
+    </ul>
+  </div>
+
+  <div class="section">
     <h3><span class="dot" style="background:var(--teal)"></span>Type system</h3>
-    <p class="sub">Two primary typefaces: <b>Jubilat</b> for display, <b>Metric</b> for body. Use their varying weights to build hierarchy and visual interest. Where the licensed fonts aren't available (most digital and MS-based applications), the GIBS secondary typeface <b>Arial</b> is used to retain consistency. The examples below follow the <b>capitalisation convention</b> — Title Case for the Title, sentence case for Header and Subheader.</p>
+    <p class="sub">Two primary typefaces: <b>Jubilat</b> for display, <b>Metric</b> for body. Use their varying weights to build hierarchy and visual interest. Where the licensed fonts aren't available (most digital and MS-based applications), the GIBS secondary typeface <b>Arial</b> is used to retain consistency. The examples below follow the <b>capitalisation convention</b>: Title Case for the Title, sentence case for Header and Subheader.</p>
     <div class="card">
       <div class="type-spec">
         <div class="lbl">TITLE / H1<br>Jubilat Bold<br><span style="color:var(--teal)">Title Case</span></div>
@@ -493,81 +626,86 @@
       </div>
       <div class="type-spec">
         <div class="lbl">EMPHASIS<br>Metric Semibold</div>
-        <div class="demo"><div style="font-size:17px"><b>Bold</b> for emphasis within body copy — never ALL CAPS or italics for stress.</div></div>
+        <div class="demo"><div style="font-size:17px"><b>Bold</b> for emphasis within body copy, never ALL CAPS or italics for stress.</div></div>
       </div>
       <div class="type-spec">
         <div class="lbl">FALLBACK<br>Arial / Tahoma</div>
         <div class="demo"><div style="font-family:Arial,sans-serif;font-size:16px;color:var(--ink-soft)">Arial for digital &amp; MS documents; Tahoma for PowerPoint &amp; editable templates.</div></div>
       </div>
     </div>
+    <div class="callout info" style="margin-top:20px">
+      <div class="glyph" aria-hidden="true">i</div>
+      <div class="body"><div class="ttl">In HTML interactives: Arial only</div><p>Every interactive uses <code>font-family: Arial, Helvetica, sans-serif</code>, set once on <code>.gibs-interactive</code>. No Jubilat, Metric, Google Fonts or CDN fonts unless Digital Education has pre-approved a specific resource. Headings are <code>font-weight: 800</code>, body text is 16px minimum and headings scale with <code>clamp()</code> (Checklist v6, sections 1 and 5).</p></div>
+    </div>
   </div>
 </section>
 
 <!-- ============================================================
-     05 · COMPONENTS
+     06 · COMPONENTS
      ============================================================ -->
 <section class="panel" id="p-components" role="tabpanel" aria-labelledby="t-components">
   <div class="eyebrow">Live, on-brand patterns</div>
   <h2>The component library.</h2>
-  <p class="intro">Build from these patterns rather than inventing new ones. Each example below is live and on-brand — copy the structure, swap the content, keep the behaviour. Everything here is keyboard-operable and meets contrast.</p>
+  <p class="intro">Build from these patterns rather than inventing new ones. Each example below is live and on-brand: copy the structure, swap the content, keep the behaviour. Everything here is keyboard-operable and meets contrast. When you build an HTML interactive, the Interactive Build Checklist v6 is the governing standard; these demos follow it.</p>
 
   <!-- Callouts -->
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>Callout boxes</h3>
-    <p class="sub">Almost every GIBS course is built in Blackboard Ultra. Use Blackboard's four built-in callout boxes first — they're consistent, accessible and need no code. Build a custom callout only when none of the four fit.</p>
+    <p class="sub">Almost every GIBS course is built in Aspire, the GIBS name for Blackboard Ultra. Use Aspire's four built-in callout boxes first: they're consistent, accessible and need no code. Build a custom callout only when none of the four fit.</p>
 
-    <h4 class="subhead-min">1 · Use Blackboard's native callouts first</h4>
+    <h4 class="subhead-min">1 · Use Aspire's native callouts first</h4>
     <div class="grid cols-2">
-      <div class="bb-callout" style="--c:#002C77"><div class="bb-tag">Question</div><p>Pose a question, prompt reflection, or point learners to where they can ask for help.</p><span class="bb-meta">Blackboard native · blue</span></div>
-      <div class="bb-callout" style="--c:#E4A024"><div class="bb-tag" style="color:#8A5B00">Tip</div><p>A practical pointer, shortcut or piece of best practice from the field.</p><span class="bb-meta">Blackboard native · yellow</span></div>
-      <div class="bb-callout" style="--c:#5C2F6F"><div class="bb-tag">Key points</div><p>Summarise the must-remember ideas at the end of a section.</p><span class="bb-meta">Blackboard native · purple</span></div>
-      <div class="bb-callout" style="--c:#326430"><div class="bb-tag">Next steps</div><p>Tell learners what to do next, or how to progress through the module.</p><span class="bb-meta">Blackboard native · green</span></div>
+      <div class="bb-callout" style="--c:#002C77"><div class="bb-tag">Question</div><p>Pose a question, prompt reflection, or point learners to where they can ask for help.</p><span class="bb-meta">Aspire native · blue</span></div>
+      <div class="bb-callout" style="--c:#E4A024"><div class="bb-tag" style="color:#7A4900">Tip</div><p>A practical pointer, shortcut or piece of best practice from the field.</p><span class="bb-meta">Aspire native · yellow</span></div>
+      <div class="bb-callout" style="--c:#5C2F6F"><div class="bb-tag">Key points</div><p>Summarise the must-remember ideas at the end of a section.</p><span class="bb-meta">Aspire native · purple</span></div>
+      <div class="bb-callout" style="--c:#326430"><div class="bb-tag">Next steps</div><p>Tell learners what to do next, or how to progress through the module.</p><span class="bb-meta">Aspire native · green</span></div>
     </div>
-    <div class="callout warn" style="margin-top:18px"><div class="glyph">!</div><div class="body"><div class="ttl">Keep the colour meaning consistent</div><p>Always match the box to its purpose — blue for questions, yellow for tips, purple for key points, green for next steps — and use it the same way in every course.</p></div></div>
+    <div class="callout warn" style="margin-top:18px"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">Keep the colour meaning consistent</div><p>Always match the box to its purpose (blue for questions, yellow for tips, purple for key points, green for next steps) and use it the same way in every course.</p></div></div>
 
-    <h4 class="subhead-min" style="margin-top:36px">2 · Custom callout — the GIBS HTML standard</h4>
-    <p class="sub" style="margin-bottom:16px">When you need a type Blackboard doesn't offer — a note, a caution, a worked example — paste the snippet below into Blackboard's <b>&lt;/&gt; HTML view</b> and replace the bracketed text. It's deliberately <b>icon-free</b>: a coloured bar plus a bold text label carries the meaning reliably on every device and for screen-reader users, where icon fonts and emoji do not. Everything is inline-styled, so it renders correctly inside Blackboard without our stylesheet.</p>
+    <h4 class="subhead-min" style="margin-top:36px">2 · Custom callout: the GIBS HTML standard</h4>
+    <p class="sub" style="margin-bottom:16px">For a type Aspire doesn't offer (a note, a worked example, a caution), paste the snippet below into Aspire's <b>&lt;/&gt; HTML view</b> and replace the bracketed text. It's deliberately <b>icon-free</b>: a 4px coloured bar plus a bold text label carries the meaning on every device and for screen-reader users, where icon fonts and emoji do not. Everything is inline-styled, so it renders inside Aspire without our stylesheet, and every colour comes from the locked palette.</p>
 
     <div class="demo-frame">
-      <div class="demo-label">Live preview — exactly what the HTML below produces</div>
-      <div role="note" style="margin:0 0 14px;padding:16px 20px;background:#ffffff;border:1px solid #E4DCCF;border-left:6px solid #002C77;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#002C77;">Question</p>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#20242C;">[Type your question or prompt here. Keep it to a few short sentences.]</p>
+      <div class="demo-label">Live preview: exactly what the HTML below produces</div>
+      <div role="note" style="margin:0 0 14px;padding:16px 20px;background:#ffffff;border:1px solid rgba(0,44,119,.15);border-left:4px solid #007378;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
+        <p style="margin:0 0 6px;font-size:16px;font-weight:800;color:#007378;">Note</p>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#1a1a1a;">[Add context or an aside here. Keep it to a few short sentences.]</p>
       </div>
-      <div role="note" style="margin:0 0 14px;padding:16px 20px;background:#ffffff;border:1px solid #E4DCCF;border-left:6px solid #E4A024;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#8A5B00;">Tip</p>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#20242C;">[Type your practical pointer here.]</p>
+      <div role="note" style="margin:0 0 14px;padding:16px 20px;background:#ffffff;border:1px solid rgba(0,44,119,.15);border-left:4px solid #5c2f6f;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
+        <p style="margin:0 0 6px;font-size:16px;font-weight:800;color:#5c2f6f;">Worked example</p>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#1a1a1a;">[Walk through one short example here.]</p>
       </div>
-      <div role="note" style="margin:0;padding:16px 20px;background:#ffffff;border:1px solid #E4DCCF;border-left:6px solid #9E191D;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#9E191D;">Caution</p>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#20242C;">[Flag a common mistake or important caveat here.]</p>
+      <div role="note" style="margin:0;padding:16px 20px;background:#ffffff;border:1px solid rgba(0,44,119,.15);border-left:4px solid #e4a024;border-radius:8px;font-family:Arial,Helvetica,sans-serif;">
+        <p style="margin:0 0 6px;font-size:16px;font-weight:800;color:#1a1a1a;">Caution</p>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#1a1a1a;">[Flag a common mistake or important caveat here.]</p>
       </div>
     </div>
 
     <div class="codewrap">
-      <div class="codebar"><span>Custom callout · paste into Blackboard's &lt;/&gt; HTML view</span><button class="btn-copy" data-copy="cc-html" data-label="Copy HTML">Copy HTML</button></div>
-      <pre class="spec" id="cc-html">&lt;!-- GIBS custom callout — icon-free, inline styles. Swap the two colours + label per the table below. --&gt;
-&lt;div role="note" style="margin:16px 0; padding:16px 20px; background:#ffffff; border:1px solid #E4DCCF; border-left:6px solid #002C77; border-radius:8px; font-family:Arial, Helvetica, sans-serif;"&gt;
-  &lt;p style="margin:0 0 6px; font-size:14px; font-weight:bold; color:#002C77;"&gt;[Label – e.g. Question]&lt;/p&gt;
-  &lt;p style="margin:0; font-size:16px; line-height:1.6; color:#20242C;"&gt;[Type your text here. Keep it to a few short sentences.]&lt;/p&gt;
+      <div class="codebar"><span id="cc-html-label">Custom callout · paste into Aspire's &lt;/&gt; HTML view</span><button type="button" class="btn-copy" data-copy="cc-html" data-label="Copy HTML" aria-describedby="cc-html-label">Copy HTML</button></div>
+      <pre class="spec" id="cc-html" tabindex="0" aria-labelledby="cc-html-label">&lt;!-- GIBS custom callout: icon-free, inline styles. Swap the bar colour, label colour and label text per the table below. --&gt;
+&lt;div role="note" style="margin:16px 0; padding:16px 20px; background:#ffffff; border:1px solid rgba(0,44,119,.15); border-left:4px solid #007378; border-radius:8px; font-family:Arial, Helvetica, sans-serif;"&gt;
+  &lt;p style="margin:0 0 6px; font-size:16px; font-weight:800; color:#007378;"&gt;[Label, e.g. Note]&lt;/p&gt;
+  &lt;p style="margin:0; font-size:16px; line-height:1.6; color:#1a1a1a;"&gt;[Type your text here. Keep it to a few short sentences.]&lt;/p&gt;
 &lt;/div&gt;</pre>
     </div>
 
-    <p class="sub" style="margin-top:18px">To set the type, change the two colour values (the <b>border-left</b> bar and the label colour) and the label text. Approved colours:</p>
+    <p class="sub" style="margin-top:18px">To set the type, change the <b>border-left</b> bar colour, the label colour and the label text. Approved combinations:</p>
+    <div class="table-scroll" role="region" aria-labelledby="cc-cap" tabindex="0">
     <table class="gibs">
-      <caption>Approved accent colours for custom callouts.</caption>
+      <caption id="cc-cap">Approved colours for custom callouts (locked palette, Checklist v6 section 5).</caption>
       <thead><tr><th scope="col">Purpose</th><th scope="col">Bar colour</th><th scope="col">Label colour</th><th scope="col">Label text</th></tr></thead>
       <tbody>
-        <tr><td>Question</td><td>#002C77</td><td>#002C77</td><td>Question</td></tr>
-        <tr><td>Tip</td><td>#E4A024</td><td>#8A5B00 <span style="color:var(--grey)">(darker for contrast)</span></td><td>Tip</td></tr>
-        <tr><td>Key points</td><td>#5C2F6F</td><td>#5C2F6F</td><td>Key points</td></tr>
-        <tr><td>Next steps</td><td>#326430</td><td>#326430</td><td>Next steps</td></tr>
-        <tr><td>Note / aside</td><td>#007378</td><td>#007378</td><td>Note</td></tr>
-        <tr><td>Caution</td><td>#9E191D</td><td>#9E191D</td><td>Caution</td></tr>
+        <tr><td>Note or aside</td><td>#007378 (teal)</td><td>#007378</td><td>Note</td></tr>
+        <tr><td>Worked example</td><td>#5c2f6f (purple)</td><td>#5c2f6f</td><td>Worked example</td></tr>
+        <tr><td>Reflection</td><td>#7b293d (maroon)</td><td>#7b293d</td><td>Reflection</td></tr>
+        <tr><td>Caution</td><td>#e4a024 (yellow)</td><td>#1a1a1a <span class="muted-inline">(yellow text fails contrast)</span></td><td>Caution</td></tr>
+        <tr><td>Important: error or risk</td><td>#9e191d (red)</td><td>#9e191d</td><td>Important</td></tr>
       </tbody>
     </table>
+    </div>
 
-    <div class="callout info" style="margin-top:18px"><div class="glyph">i</div><div class="body"><div class="ttl">Why no icons?</div><p>Icon fonts and emoji don't render the same on every device, and most add no meaning for screen-reader users. A bold colour bar plus a clear text label tells everyone what the box is — and the meaning never relies on colour alone. Keep the label in sentence case and the body to a few short sentences.</p></div></div>
+    <div class="callout info" style="margin-top:18px"><div class="glyph" aria-hidden="true">i</div><div class="body"><div class="ttl">Why these colours, and why no icons?</div><p>Green is reserved for affirmative states, lime for cross-column arrows, and orange and yellow text fail contrast on white, so none of those carry a label. Icon fonts and emoji don't render the same on every device and add little for screen-reader users. A colour bar plus a clear text label tells everyone what the box is, and the meaning never relies on colour alone. Keep the label in sentence case and the body to a few short sentences.</p></div></div>
   </div>
 
 
@@ -575,35 +713,122 @@
 
   <!-- Pull quotes -->
   <div class="section">
-    <h3><span class="dot" style="background:var(--lime)"></span>Pull quotes</h3>
-    <p class="sub">For a genuinely memorable line or an expert voice — not to break up text. Set in Jubilat, GIBS Blue, with a Lime rule. Always attribute.</p>
+    <h3><span class="dot" style="background:var(--teal)"></span>Pull quotes</h3>
+    <p class="sub">For a genuinely memorable line or an expert voice, not to break up text. Set in GIBS Blue with a 4px teal rule. Always attribute, and never attribute an invented quote to a real person.</p>
     <div class="demo-frame">
-      <div class="pquote">
-        <p class="q">Strategy is what you choose <em>not</em> to do, as much as what you choose to do.</p>
-        <div class="cite">Prof. T. Mokoena<span>Faculty, Strategy &amp; Leadership</span></div>
-      </div>
+      <figure class="pquote">
+        <blockquote><p class="q">Strategy is what you choose <em>not</em> to do, as much as what you choose to do.</p></blockquote>
+        <figcaption class="cite">[Faculty member's name]<span>[Role, e.g. Faculty, Strategy &amp; Leadership]</span></figcaption>
+      </figure>
     </div>
     <div class="dd">
-      <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>Do</div><p class="ex">Use a short, quotable line. Keep it under ~20 words. Attribute every quote.</p></div>
-      <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>Don't</div><p class="ex">Pull a whole paragraph, or use a quote as decoration where a callout belongs.</p></div>
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Do</div><p class="ex">Use a short, quotable line. Keep it under about 20 words. Attribute every quote to its real source, with permission.</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Don't</div><p class="ex">Pull a whole paragraph, use a quote as decoration where a callout belongs, or put words in a real public figure's mouth in a fictional scenario.</p></div>
     </div>
   </div>
 
   <hr class="rule">
 
-  <!-- Images & alt text -->
+  <!-- Images & figures -->
   <div class="section">
-    <h3><span class="dot" style="background:var(--orange)"></span>Images &amp; alt text</h3>
-    <p class="sub">Consistent sizing is non-negotiable — mismatched image dimensions are the fastest way to make a course look unfinished. Journalistic, warm, lightly desaturated photography (per the CI guide); people engaged and in conversation.</p>
-    <div class="grid cols-3">
-      <div><div class="imgph ratio-169"><span class="tag">16:9 · banner / header</span></div><p style="font-size:13px;color:var(--ink-soft);margin:8px 0 0">Module &amp; section headers. 1920×1080 source.</p></div>
-      <div><div class="imgph ratio-43"><span class="tag">4:3 · inline content</span></div><p style="font-size:13px;color:var(--ink-soft);margin:8px 0 0">In-flow supporting images. 1200×900.</p></div>
-      <div><div class="imgph ratio-11"><span class="tag">1:1 · avatar / icon</span></div><p style="font-size:13px;color:var(--ink-soft);margin:8px 0 0">Faculty, thumbnails. 600×600.</p></div>
+    <h3><span class="dot" style="background:var(--orange)"></span>Images, figures and alt text</h3>
+    <p class="sub">Every image, graph or diagram is a <b>figure</b>: it gets a title box above, a visible caption box below and alt text. Alt text alone is not enough, because sighted learners never see it. Photography should be journalistic, warm and lightly desaturated (per the CI guide), with people engaged and in conversation.</p>
+
+    <div class="demo-frame">
+      <div class="demo-label">Live preview: the standard figure</div>
+      <div class="fig-demo">
+        <p class="fig-title" id="fig-demo-title">Figure 1: Mapping stakeholders before a change initiative</p>
+        <figure aria-labelledby="fig-demo-title">
+          <div class="imgph ratio-169" role="img" aria-label="Three colleagues reviewing a stakeholder map on a whiteboard, mid-discussion"><span class="tag">16:9 image from the institutional repository</span></div>
+          <figcaption>
+            <p>Notice who is in the inner circle of the map, and who has been left on the edge.</p>
+            <p class="fig-ai">Image generated by AI ([tool], [month year]).</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
-    <div class="callout info" style="margin-top:20px"><div class="glyph">i</div><div class="body"><div class="ttl">Sizing rule</div><p>Pick the ratio by role and stick to it across the whole course. Same role = same dimensions, every time. Export at 2× for retina; compress to under 300&nbsp;KB.</p></div></div>
+
+    <ul class="check-list">
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Load every image from the GIBS institutional image repository URL,</b> and from nowhere else: no image-generator links, stock sites, Google Drive or base64-pasted photos.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Title box above, caption box below,</b> both in the same light blue tint, 8px radius, 16px text. The caption says what learners should notice; the title names the figure.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Alt text describes what the figure shows and means,</b> not how it looks. Decorative image? <code>alt=""</code>, but an AI banner still keeps its caption box with the disclosure line.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Graphs and complex diagrams get a full text alternative</b> next to them: a data table or a short description.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Set width and height to the image's real size</b> so the page doesn't jump as it loads.</div></li>
+    </ul>
+
+    <div class="codewrap" style="margin-top:20px">
+      <div class="codebar"><span id="fig-html-label">Standard figure snippet · Checklist v6, section 2</span><button type="button" class="btn-copy" data-copy="fig-html" data-label="Copy HTML" aria-describedby="fig-html-label">Copy HTML</button></div>
+      <pre class="spec" id="fig-html" tabindex="0" aria-labelledby="fig-html-label">&lt;style&gt;
+  .gibs-interactive { --blue: #002c77; --ink: #1a1a1a; font-family: Arial, Helvetica, sans-serif; }
+  .gibs-interactive .fig-title { background: rgba(0,44,119,.06); color: var(--blue);
+    font-weight: 800; font-size: 1rem; padding: 10px 14px; border-radius: 8px; margin: 0 0 8px; }
+  .gibs-interactive figure { margin: 0 0 24px; }
+  .gibs-interactive figure img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+  .gibs-interactive figcaption { background: rgba(0,44,119,.06); color: var(--ink); font-size: 1rem;
+    padding: 10px 14px; border-radius: 8px; margin-top: 8px; }
+  .gibs-interactive figcaption p { margin: 0; }
+  .gibs-interactive .fig-ai { margin-top: 6px; font-style: italic; }
+&lt;/style&gt;
+&lt;div class="gibs-interactive"&gt;
+  &lt;p class="fig-title" id="fig-01-title"&gt;[Figure title]&lt;/p&gt;
+  &lt;figure aria-labelledby="fig-01-title"&gt;
+    &lt;img src="[repository web URL]" alt="[What the image shows and means]"
+         width="[width]" height="[height]" loading="lazy" /&gt;
+    &lt;figcaption&gt;
+      &lt;p&gt;[Caption: what learners should notice or take from the figure]&lt;/p&gt;
+      &lt;p class="fig-ai"&gt;Image generated by AI ([tool], [month year]).&lt;/p&gt;
+    &lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;!-- Change fig-01 to a new number for each figure on the page. --&gt;
+&lt;!-- Delete the fig-ai line if the image is not AI-generated. --&gt;</pre>
+    </div>
+
+    <h4 class="subhead-min" style="margin-top:32px">Sizes by role</h4>
+    <div class="grid cols-3">
+      <div><div class="imgph ratio-169"><span class="tag">16:9 · banner / header</span></div><p class="img-note">Module and section headers. 1920 × 1080 source.</p></div>
+      <div><div class="imgph ratio-43"><span class="tag">4:3 · inline content</span></div><p class="img-note">In-flow supporting images. 1200 × 900.</p></div>
+      <div><div class="imgph ratio-11"><span class="tag">1:1 · avatar / icon</span></div><p class="img-note">Faculty, thumbnails. 600 × 600.</p></div>
+    </div>
+    <div class="callout info" style="margin-top:20px"><div class="glyph" aria-hidden="true">i</div><div class="body"><div class="ttl">Sizing rule</div><p>Pick the ratio by role and stick to it across the whole course. Same role, same dimensions, every time. Export at 2× for retina and compress to under 300&nbsp;KB, but keep the original file of any AI-generated image (see below).</p></div></div>
     <div class="dd" style="margin-top:18px">
-      <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>Good alt text</div><p class="ex">alt="Three colleagues reviewing a strategy map on a whiteboard, mid-discussion"</p><p class="ex" style="font-size:13px;color:var(--ink-soft);margin-top:8px">Describes what matters for the learning point. Decorative image? alt="".</p></div>
-      <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>Poor alt text</div><p class="ex muted">alt="image" · alt="IMG_4821.jpg" · alt="photo of people" · <em>(missing entirely)</em></p></div>
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Good alt text</div><p class="ex">alt="Three colleagues reviewing a strategy map on a whiteboard, mid-discussion"</p><p class="ex small-note">Describes what matters for the learning point. Never names a diagnosis or condition.</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Poor alt text</div><p class="ex muted">alt="image" · alt="IMG_4821.jpg" · alt="photo of people" · <em>(missing entirely)</em> · alt text with no visible caption</p></div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- AI-generated images -->
+  <div class="section">
+    <h3><span class="dot" style="background:var(--maroon)"></span>AI-generated images</h3>
+    <p class="sub">These rules apply to AI images anywhere in a course: in HTML, placed straight into an Aspire page, in slides, guides and PDFs. Governance (when AI images are allowed, records and approval) sits in <b>SOP 16: AI-Generated Images in Course Materials</b>, currently a draft awaiting sign-off. How an image is made and shown is set by Checklist v6, section 2.</p>
+    <div class="dd">
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>AI images are for</div><p class="ex">Abstract ideas, metaphors and fictional scenarios, where no suitable real photograph exists.</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Never for</div><p class="ex">Real people, the GIBS campus, real events, data or evidence, or the organisations in a case (for example MTN or BMVSS). Never the GIBS signature or logo, even a look-alike.</p></div>
+    </div>
+    <ol class="steps-list">
+      <li><b>Prompt.</b> Use the standard style block and end every prompt with "no text, no logos, no signage, no lettering". No artist, brand or character names.</li>
+      <li><b>Generate and check at full size.</b> Look for AI errors: hands and faces, gibberish on signs, screens and boards, objects with no clear owner. Regenerate or crop; never cover gibberish with real text.</li>
+      <li><b>Review who is shown and how.</b> Who holds the key roles; a mix of race, gender, age and body; disability, visible and less visible, shown through adjustments and ways of working, never through distress; a South African or African setting where the course calls for it.</li>
+      <li><b>Write or check the alt text yourself.</b> AI and Ally drafts are a starting point only.</li>
+      <li><b>Add the disclosure line</b> in the caption box, after the learner caption: "Image generated by AI ([tool], [month year])."</li>
+      <li><b>Record it.</b> Keep the original file. Log the tool, date, full prompt, reviewer and approving faculty member in the course development notes. Converting an image (for example to WebP) strips its Content Credentials, so the visible disclosure line is the one that counts.</li>
+      <li><b>Faculty approve</b> the image before it is published.</li>
+    </ol>
+    <div class="callout warn" style="margin-top:18px"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">No text in images, ever</div><p>Headings, quotes, course codes ("NQF LEVEL 9"), labels and signage belong in real HTML text. Screen readers can't read text in an image, it usually repeats the page, and it fails WCAG 2.2 success criterion 1.4.5 (Images of Text). Copyright questions go to Info Central: iccopyright@gibs.co.za.</p></div></div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- Opening patterns -->
+  <div class="section">
+    <h3><span class="dot" style="background:var(--blue)"></span>Opening patterns</h3>
+    <p class="sub">Choose the opening by what the HTML is (Checklist v6, section 2).</p>
+    <div class="grid cols-3">
+      <div class="card role-card"><h4>Interactive activity</h4><p>A navy hero panel: one <code>&lt;h1&gt;</code> title, one sentence of instruction below it, centred, 8px corners via <code>--hero-radius</code>. Activities open with a short "why" before the "how".</p></div>
+      <div class="card role-card"><h4>Content block</h4><p>No hero. A teal <code>&lt;h3&gt;</code> and a short introductory paragraph. Pasted into an Aspire page, it leaves out the skip link and <code>&lt;main&gt;</code>.</p></div>
+      <div class="card role-card"><h4>Figure</h4><p>No hero. Title box, <code>&lt;figure&gt;</code>, caption box and alt text, as shown above.</p></div>
     </div>
   </div>
 
@@ -612,54 +837,98 @@
   <!-- HTML interactives -->
   <div class="section">
     <h3><span class="dot" style="background:var(--purple)"></span>HTML interactives</h3>
-    <p class="sub">Flip cards, accordions, and tabs. Use them to chunk content and invite engagement — never to hide essential information a learner needs in sequence. All three must work with a keyboard and screen reader.</p>
+    <p class="sub">Reveal cards, accordions and tabs. Use them to chunk content and invite engagement, never to hide essential information a learner needs in sequence. All three work with a keyboard and a screen reader, using real <code>&lt;button&gt;</code> elements.</p>
 
     <div class="demo-frame">
-      <div class="demo-label">Flip card — click or press Enter to reveal</div>
+      <div class="demo-label">Reveal cards: select a card's button to show the answer</div>
       <div class="grid cols-3">
-        <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip card: What is a stakeholder?">
-          <div class="flip-inner">
-            <div class="flip-face flip-front"><div class="ttl">What is a stakeholder?</div><div class="hint">CLICK TO FLIP</div></div>
-            <div class="flip-face flip-back">Anyone affected by, or able to affect, a decision — inside or outside the organisation.</div>
-          </div>
+        <div class="reveal-card">
+          <h4 class="reveal-q" id="rv1-q">What is a stakeholder?</h4>
+          <button type="button" class="btn btn-ghost reveal-btn" aria-expanded="false" aria-controls="rv1-a">Show answer<span class="sr-only">: What is a stakeholder?</span></button>
+          <div class="reveal-a" id="rv1-a" role="region" aria-labelledby="rv1-q" hidden><p>Anyone affected by, or able to affect, a decision, inside or outside the organisation.</p></div>
         </div>
-        <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip card: Define scope creep">
-          <div class="flip-inner">
-            <div class="flip-face flip-front"><div class="ttl">Define: scope creep</div><div class="hint">CLICK TO FLIP</div></div>
-            <div class="flip-face flip-back">The gradual, unmanaged expansion of a project's goals beyond what was agreed.</div>
-          </div>
+        <div class="reveal-card">
+          <h4 class="reveal-q" id="rv2-q">Define: scope creep</h4>
+          <button type="button" class="btn btn-ghost reveal-btn" aria-expanded="false" aria-controls="rv2-a">Show answer<span class="sr-only">: Define scope creep</span></button>
+          <div class="reveal-a" id="rv2-a" role="region" aria-labelledby="rv2-q" hidden><p>The gradual, unmanaged expansion of a project's goals beyond what was agreed.</p></div>
         </div>
-        <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip card: Sunk cost">
-          <div class="flip-inner">
-            <div class="flip-face flip-front"><div class="ttl">Sunk cost</div><div class="hint">CLICK TO FLIP</div></div>
-            <div class="flip-face flip-back">Money already spent and unrecoverable. It should not influence future decisions.</div>
-          </div>
+        <div class="reveal-card">
+          <h4 class="reveal-q" id="rv3-q">Sunk cost</h4>
+          <button type="button" class="btn btn-ghost reveal-btn" aria-expanded="false" aria-controls="rv3-a">Show answer<span class="sr-only">: Sunk cost</span></button>
+          <div class="reveal-a" id="rv3-a" role="region" aria-labelledby="rv3-q" hidden><p>Money already spent and unrecoverable. It should not influence future decisions.</p></div>
         </div>
       </div>
+      <p class="kbd-tip"><b>Tip:</b> press Tab to reach a card's button, then Enter or Space to show or hide the answer.</p>
+    </div>
+    <div class="callout warn"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">Why not a 3D flip card?</div><p>3D CSS flip effects are unreliable inside Aspire's iframe renderer, and a whole card acting as a button is hard to label well. The reveal card does the same active-recall job with a real button and <code>aria-expanded</code> (Checklist v6, section 6).</p></div></div>
+
+    <div class="demo-frame">
+      <div class="demo-label">Accordion: for layered or optional detail</div>
+      <div class="accd" data-accordion>
+        <div class="accd-item">
+          <h4 class="accd-h"><button type="button" class="accd-btn" id="accd-b1" aria-expanded="false" aria-controls="accd-p1">When should I use an accordion?<span class="chev" aria-hidden="true">+</span></button></h4>
+          <div class="accd-panel" id="accd-p1" role="region" aria-labelledby="accd-b1" hidden><p>For supplementary detail, FAQs or optional deep-dives: content a learner can choose to expand. Keep essential, sequential learning visible by default.</p></div>
+        </div>
+        <div class="accd-item">
+          <h4 class="accd-h"><button type="button" class="accd-btn" id="accd-b2" aria-expanded="false" aria-controls="accd-p2">How much goes in one panel?<span class="chev" aria-hidden="true">+</span></button></h4>
+          <div class="accd-panel" id="accd-p2" role="region" aria-labelledby="accd-b2" hidden><p>A short paragraph or a tight list. If a panel runs long, it's probably its own section.</p></div>
+        </div>
+        <div class="accd-item">
+          <h4 class="accd-h"><button type="button" class="accd-btn" id="accd-b3" aria-expanded="false" aria-controls="accd-p3">How is it built?<span class="chev" aria-hidden="true">+</span></button></h4>
+          <div class="accd-panel" id="accd-p3" role="region" aria-labelledby="accd-b3" hidden><p>Real buttons with <code>aria-expanded</code> and <code>aria-controls</code>, panels with <code>role="region"</code>, and the <code>hidden</code> attribute rather than <code>display: none</code>. No checkbox hacks. Round the header's top corners and the panel's bottom corners individually, so WebKit doesn't clip it.</p></div>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-ghost" data-acc-all="open">Expand all</button>
+          <button type="button" class="btn btn-ghost" data-acc-all="close">Collapse all</button>
+        </div>
+      </div>
+      <p class="kbd-tip"><b>Tip:</b> Up and Down arrows move between questions; Home and End jump to the first and last.</p>
     </div>
 
     <div class="demo-frame">
-      <div class="demo-label">Accordion — for layered or optional detail</div>
-      <details class="acc"><summary>When should I use an accordion?<span class="chev">+</span></summary><div class="acc-body"><p>For supplementary detail, FAQs, or optional deep-dives — content a learner can choose to expand. Keep essential, sequential learning visible by default.</p></div></details>
-      <details class="acc"><summary>How much goes in one panel?<span class="chev">+</span></summary><div class="acc-body"><p>A short paragraph or a tight list. If a panel runs long, it's probably its own section.</p></div></details>
-      <details class="acc"><summary>Is it accessible?<span class="chev">+</span></summary><div class="acc-body"><p>Built on native &lt;details&gt;/&lt;summary&gt;, so it's keyboard- and screen-reader-friendly out of the box. Prefer it over custom JavaScript toggles.</p></div></details>
-    </div>
-
-    <div class="demo-frame">
-      <div class="demo-label">Tabs — for parallel, comparable content</div>
+      <div class="demo-label">Tabs: for parallel alternatives, one at a time</div>
       <div class="mtabs">
         <div class="mtabs-nav" role="tablist" aria-label="Example tabs">
-          <button class="mtab" role="tab" aria-selected="true" aria-controls="mt1">Theory</button>
-          <button class="mtab" role="tab" aria-selected="false" aria-controls="mt2">Example</button>
-          <button class="mtab" role="tab" aria-selected="false" aria-controls="mt3">Apply</button>
+          <button type="button" class="mtab" role="tab" id="mt1-tab" aria-selected="true" aria-controls="mt1" tabindex="0">Theory</button>
+          <button type="button" class="mtab" role="tab" id="mt2-tab" aria-selected="false" aria-controls="mt2" tabindex="-1">Example</button>
+          <button type="button" class="mtab" role="tab" id="mt3-tab" aria-selected="false" aria-controls="mt3" tabindex="-1">Apply</button>
         </div>
-        <div class="mtab-panel active" id="mt1" role="tabpanel">The concept explained plainly, in one short paragraph the learner can grasp on first read.</div>
-        <div class="mtab-panel" id="mt2" role="tabpanel">A concrete, ideally South African or African, example that makes the concept real.</div>
-        <div class="mtab-panel" id="mt3" role="tabpanel">A prompt that asks the learner to apply the concept to their own organisation.</div>
+        <div class="mtab-panel" id="mt1" role="tabpanel" aria-labelledby="mt1-tab" tabindex="0">The concept explained plainly, in one short paragraph the learner can grasp on first read.</div>
+        <div class="mtab-panel" id="mt2" role="tabpanel" aria-labelledby="mt2-tab" tabindex="0" hidden>A concrete, ideally South African or African, example that makes the concept real.</div>
+        <div class="mtab-panel" id="mt3" role="tabpanel" aria-labelledby="mt3-tab" tabindex="0" hidden>A prompt that asks the learner to apply the concept to their own organisation.</div>
       </div>
+      <p class="kbd-tip"><b>Tip:</b> Left and Right arrows move between tabs; Home and End jump to the first and last.</p>
     </div>
 
-    <div class="callout warn"><div class="glyph">!</div><div class="body"><div class="ttl">Interaction rule</div><p>An interactive must add value, not just movement. If the same content reads fine as plain text, use plain text. Never put assessed or required content behind an optional interaction.</p></div></div>
+    <div class="callout warn"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">Interaction rules</div><p>An interactive must add value, not just movement. Tabs are for alternatives; content meant to be read in order scrolls. Render once from a data array, then toggle visibility: never rebuild the page on a click, or learner input is wiped. Never put assessed or required content behind an optional interaction.</p></div></div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- Print, save and persistence tiers -->
+  <div class="section">
+    <h3><span class="dot" style="background:var(--green)"></span>Saving learner work: the three tiers</h3>
+    <p class="sub">Our interactives hold learner input only in browser memory, and browser storage is unreliable inside Aspire's iframe (Safari and iOS especially). So every interactive is classified into a tier before handover (Checklist v6, section 8).</p>
+    <div class="table-scroll" role="region" aria-labelledby="tier-cap" tabindex="0">
+      <table class="gibs">
+        <caption id="tier-cap">Print/Save and persistence notice by tier.</caption>
+        <thead><tr><th scope="col">Tier</th><th scope="col">Example</th><th scope="col">Print/Save button</th><th scope="col">Persistence notice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · Decorative / at-a-glance</th><td>Live-session box, quote, callout</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">2 · Content-only, no input</th><td>Accordion, reading summary</td><td>Yes, at the bottom</td><td>No</td></tr>
+          <tr><th scope="row">3 · Learner input</th><td>Reflection, notes, quiz answers</td><td>Yes, at the bottom, plus a "Copy My Notes" export of every field</td><td>Yes, standard wording</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="codewrap" style="margin-top:20px">
+      <div class="codebar"><span id="persist-label">Standard persistence notice (Tier 3)</span><button type="button" class="btn-copy" data-copy="persist-text" data-label="Copy text" aria-describedby="persist-label">Copy text</button></div>
+      <pre class="spec spec-prose" id="persist-text" tabindex="0" aria-labelledby="persist-label">Your responses in this activity are not automatically saved. If you leave this page, refresh it, or move to another topic, your typed responses will be lost. Please use the Print/Save button to save your work to your device before navigating away.</pre>
+    </div>
+    <div class="codewrap" style="margin-top:14px">
+      <div class="codebar"><span id="formative-label">Standard formative-status wording (activities that are not graded)</span><button type="button" class="btn-copy" data-copy="formative-text" data-label="Copy text" aria-describedby="formative-label">Copy text</button></div>
+      <pre class="spec spec-prose" id="formative-text" tabindex="0" aria-labelledby="formative-label">This activity is not graded. It's an opportunity to consolidate, apply, and deepen your understanding of the course content. It doesn't count towards your final mark unless the course clearly marks it as a graded assessment.</pre>
+    </div>
+    <div class="callout info" style="margin-top:18px"><div class="glyph" aria-hidden="true">i</div><div class="body"><div class="ttl">Use the wording exactly</div><p>The standard wordings are tested with learners and are checked word for word at pre-flight. Don't paraphrase them. If you think one needs to change, raise it in Team notes.</p></div></div>
   </div>
 
   <hr class="rule">
@@ -667,26 +936,26 @@
   <!-- Headings & module structure -->
   <div class="section">
     <h3><span class="dot" style="background:var(--teal)"></span>Headings &amp; module structure</h3>
-    <p class="sub">Every course follows the same rhythm, so learners never have to relearn the layout. Headings nest in order — never skip a level for visual effect.</p>
+    <p class="sub">Every course follows the same rhythm, so learners never have to relearn the layout. Headings nest in order. Never skip a level for visual effect.</p>
     <div class="grid cols-2">
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:12px">Heading hierarchy</h4>
         <div style="font-family:var(--mono);font-size:13px;line-height:1.95;color:var(--ink-soft)">
-          <div><b style="color:var(--blue)">Title</b> (H1) — page title · <span style="color:var(--grey)">Title Case</span></div>
-          <div style="padding-left:18px"><b style="color:var(--blue)">Header</b> (H2) — section · <span style="color:var(--grey)">sentence case</span></div>
-          <div style="padding-left:36px"><b style="color:var(--blue)">Subheader</b> (H3) — subsection · <span style="color:var(--grey)">sentence case</span></div>
-          <div style="padding-left:54px"><b style="color:var(--blue)">Paragraph</b> — body · <span style="color:var(--grey)">sentence case</span></div>
+          <div><b style="color:var(--blue)">Title</b> (H1): page title · <span style="color:var(--text-muted)">Title Case</span></div>
+          <div style="padding-left:18px"><b style="color:var(--blue)">Header</b> (H2): section · <span style="color:var(--text-muted)">sentence case</span></div>
+          <div style="padding-left:36px"><b style="color:var(--blue)">Subheader</b> (H3): subsection · <span style="color:var(--text-muted)">sentence case</span></div>
+          <div style="padding-left:54px"><b style="color:var(--blue)">Paragraph</b>: body · <span style="color:var(--text-muted)">sentence case</span></div>
         </div>
-        <p style="font-size:13px;color:var(--ink-soft);margin:12px 0 0">Use in order — never skip a level for visual effect.</p>
+        <p style="font-size:13px;color:var(--ink-soft);margin:12px 0 0">Use in order. Never skip a level for visual effect. In HTML, a content block pasted under an Aspire page title starts at <code>&lt;h3&gt;</code>; a standalone interactive has its own single <code>&lt;h1&gt;</code>.</p>
       </div>
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:12px">Standard module flow</h4>
         <ol style="margin:0;padding-left:20px;font-size:15px;color:var(--ink-soft);line-height:1.9">
-          <li><b style="color:var(--blue)">Overview</b> — what &amp; why, time to complete</li>
-          <li><b style="color:var(--blue)">Learning outcomes</b> — what you'll be able to do</li>
-          <li><b style="color:var(--blue)">Content</b> — sections, chunked</li>
-          <li><b style="color:var(--blue)">Activity / interaction</b> — apply it</li>
-          <li><b style="color:var(--blue)">Summary</b> — key takeaways &amp; next step</li>
+          <li><b style="color:var(--blue)">Overview</b>: what &amp; why, time to complete</li>
+          <li><b style="color:var(--blue)">Learning outcomes</b>: what you'll be able to do</li>
+          <li><b style="color:var(--blue)">Content</b>: sections, chunked</li>
+          <li><b style="color:var(--blue)">Activity / interaction</b>: apply it</li>
+          <li><b style="color:var(--blue)">Summary</b>: key takeaways &amp; next step</li>
         </ol>
       </div>
     </div>
@@ -703,8 +972,8 @@
       <p style="font-size:15.5px;margin:0">…<b>analyse</b> a stakeholder map to identify competing interests, and <b>recommend</b> a sequencing strategy for a change initiative.</p>
     </div>
     <div class="dd" style="margin-top:18px">
-      <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>Measurable verbs</div><p class="ex">analyse · evaluate · design · apply · compare · recommend · build · diagnose</p></div>
-      <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>Vague / unmeasurable</div><p class="ex muted">understand · know · learn about · be aware of · appreciate · be familiar with</p></div>
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Measurable verbs</div><p class="ex">analyse · evaluate · design · apply · compare · recommend · build · diagnose</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Vague / unmeasurable</div><p class="ex muted">understand · know · learn about · be aware of · appreciate · be familiar with</p></div>
     </div>
   </div>
 
@@ -713,13 +982,13 @@
   <!-- Tables -->
   <div class="section">
     <h3><span class="dot" style="background:var(--maroon)"></span>Tables &amp; data</h3>
-    <p class="sub">Tables are for genuine comparison, not layout. Real header cells, a caption, and only the data that earns its place — no decorative numbers.</p>
+    <p class="sub">Tables are for genuine comparison, not layout. Real header cells, a caption, and only the data that earns its place. No decorative numbers.</p>
     <div class="demo-frame">
       <table class="gibs">
-        <caption>Table 1 — Choosing an interaction type by purpose.</caption>
+        <caption>Table 1: Choosing an interaction type by purpose.</caption>
         <thead><tr><th scope="col">Pattern</th><th scope="col">Best for</th><th scope="col">Avoid when</th></tr></thead>
         <tbody>
-          <tr><td>Flip card</td><td>Term + definition, prompt + answer</td><td>Content must be read in order</td></tr>
+          <tr><td>Reveal card</td><td>Term + definition, prompt + answer</td><td>Content must be read in order</td></tr>
           <tr><td>Accordion</td><td>Optional detail, FAQs</td><td>Essential, sequential learning</td></tr>
           <tr><td>Tabs</td><td>Parallel, comparable views</td><td>One continuous narrative</td></tr>
         </tbody>
@@ -732,41 +1001,43 @@
   <!-- Video -->
   <div class="section">
     <h3><span class="dot" style="background:var(--yellow)"></span>Video &amp; captions</h3>
-    <p class="sub">Captions and a transcript are mandatory — not optional extras. Video is 16:9, with a clear, plain-language title.</p>
+    <p class="sub">Captions and a transcript are mandatory, not optional extras. Video is 16:9, with a clear, plain-language title.</p>
     <div class="demo-frame">
       <div class="imgph ratio-169" style="position:relative"><span class="tag">16:9 · video player</span>
-        <div style="position:absolute;bottom:14px;left:14px;background:rgba(17,19,23,.82);color:#fff;font-size:13px;padding:5px 12px;border-radius:6px">Captions on by default — clear, accurate, synced</div>
+        <div style="position:absolute;bottom:14px;left:14px;background:rgba(17,19,23,.82);color:#fff;font-size:13px;padding:5px 12px;border-radius:6px">Captions on by default: clear, accurate, synced</div>
       </div>
     </div>
     <ul class="check-list">
-      <li><span class="box">✓</span><div><b>Accurate closed captions</b> on every video (WCAG 1.2.2). No auto-captions left unchecked.</div></li>
-      <li><span class="box">✓</span><div><b>A full text transcript</b> available alongside the player.</div></li>
-      <li><span class="box">✓</span><div><b>No essential info conveyed by audio alone.</b> Key points also appear on screen or in text.</div></li>
-      <li><span class="box">✓</span><div><b>Player controls are keyboard-operable</b> and don't autoplay with sound.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Accurate closed captions</b> on every video (WCAG 1.2.2). No auto-captions left unchecked.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>A full text transcript</b> available alongside the player.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>No essential info conveyed by audio alone.</b> Key points also appear on screen or in text.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Player controls are keyboard-operable</b> and don't autoplay with sound.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Nothing flashes more than three times a second</b> (WCAG 2.3.1). The page, not the footage, carries this responsibility: no autoplaying motion.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Introduce every video</b> with the Video embed block in Templates: title, duration, purpose and a guiding question.</div></li>
     </ul>
   </div>
 </section>
 
 <!-- ============================================================
-     06 · BB CONVENTIONS
+     07 · ASPIRE CONVENTIONS
      ============================================================ -->
 <section class="panel" id="p-bb" role="tabpanel" aria-labelledby="t-bb">
-  <div class="eyebrow">Blackboard Ultra · Course Structure</div>
+  <div class="eyebrow">Aspire (Blackboard Ultra) · Course Structure</div>
   <h2>Course structure and naming conventions.</h2>
-  <p class="intro">GIBS Digital Education uses a consistent naming convention to help learners understand where they are in a course and how each learning item fits into the broader learning journey. The rule is simple: name for navigation first — every item should tell the learner what it is, where it fits, and what they are expected to do with it.</p>
+  <p class="intro">GIBS Digital Education uses a consistent naming convention to help learners understand where they are in a course and how each learning item fits into the broader learning journey. The rule is simple: name for navigation first. Every item should tell the learner what it is, where it fits, and what they are expected to do with it.</p>
 
   <!-- Hierarchy -->
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>The course hierarchy</h3>
-    <p class="sub">Five levels, each with a clear GIBS meaning, a Blackboard Ultra equivalent, and a consistent naming convention. Use these deliberately and uniformly across every course.</p>
+    <p class="sub">Five levels, each with a clear GIBS meaning, an Aspire equivalent, and a consistent naming convention. Use these deliberately and uniformly across every course.</p>
     <div class="demo-frame" style="overflow-x:auto">
       <table class="gibs">
-        <caption>Table 1 — GIBS course hierarchy mapped to Blackboard Ultra.</caption>
+        <caption>Table 1: GIBS course hierarchy mapped to Aspire.</caption>
         <thead>
           <tr>
             <th scope="col">Level</th>
             <th scope="col">GIBS meaning</th>
-            <th scope="col">Blackboard Ultra equivalent</th>
+            <th scope="col">Aspire equivalent</th>
             <th scope="col">Naming convention</th>
             <th scope="col">Example</th>
           </tr>
@@ -782,14 +1053,14 @@
           <tr>
             <td><b>Course</b></td>
             <td>A subject within the programme</td>
-            <td>Blackboard Ultra course shell</td>
+            <td>Aspire course shell</td>
             <td>Official title in Title Case</td>
             <td>Business Finance for Managers</td>
           </tr>
           <tr>
             <td><b>Learning module</b></td>
             <td>Top-level container inside the course</td>
-            <td>Blackboard Ultra Learning Module</td>
+            <td>Aspire Learning Module</td>
             <td>Title Case · fixed names for standard modules; <b>Topic N: Title</b> for academic content</td>
             <td>Course Introduction · Topic 1: Understanding Financial Statements</td>
           </tr>
@@ -810,7 +1081,7 @@
         </tbody>
       </table>
     </div>
-    <div class="callout info" style="margin-top:18px"><div class="glyph">i</div><div class="body"><div class="ttl">Learning Module is a specific Blackboard term</div><p><b>Learning Module</b> in this guide always refers to the Blackboard Ultra content container — a top-level folder that can hold documents, files, tests, assignments, multimedia, links, discussions and activities, and can enforce sequential navigation. Use the term deliberately to avoid confusion with an informal use of the word "module".</p></div></div>
+    <div class="callout info" style="margin-top:18px"><div class="glyph" aria-hidden="true">i</div><div class="body"><div class="ttl">Learning Module is a specific Aspire term</div><p><b>Learning Module</b> in this guide always refers to the Aspire content container: a top-level folder that can hold documents, files, tests, assignments, multimedia, links, discussions and activities, and can enforce sequential navigation. Use the term deliberately to avoid confusion with an informal use of the word "module".</p></div></div>
   </div>
 
   <hr class="rule">
@@ -851,7 +1122,7 @@
         <p>Closing remarks, next steps in the programme, and a learner reflection prompt.</p>
       </div>
     </div>
-    <div class="callout warn" style="margin-top:18px"><div class="glyph">!</div><div class="body"><div class="ttl">Keep the names exact</div><p>Use these names verbatim — do not personalise or abbreviate them (e.g. not "Intro", "Welcome", or "Assessments &amp; Quizzes"). Consistent names mean learners always know where to look, no matter which course they are in.</p></div></div>
+    <div class="callout warn" style="margin-top:18px"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">Keep the names exact</div><p>Use these names verbatim. Do not personalise or abbreviate them (e.g. not "Intro", "Welcome", or "Assessments &amp; Quizzes"). Consistent names mean learners always know where to look, no matter which course they are in.</p></div></div>
   </div>
 
   <hr class="rule">
@@ -859,7 +1130,7 @@
   <!-- Topic modules -->
   <div class="section">
     <h3><span class="dot" style="background:var(--green)"></span>Topic Learning Modules</h3>
-    <p class="sub">Academic content is organised into numbered topic modules. Use the <b>Topic N: Title</b> format without exception — it tells learners exactly where they are in the course sequence and how many topics remain.</p>
+    <p class="sub">Academic content is organised into numbered topic modules. Use the <b>Topic N: Title</b> format without exception. It tells learners exactly where they are in the course sequence and how many topics remain.</p>
     <div class="grid cols-2">
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:12px">Format</h4>
@@ -886,10 +1157,10 @@
   <!-- Lesson titles -->
   <div class="section">
     <h3><span class="dot" style="background:var(--lime)"></span>Lesson and page titles</h3>
-    <p class="sub">Titles must describe the learning purpose — not just the format. A learner should understand what they will learn or do from the title alone, before opening the item. Use a type prefix only when it prevents ambiguity.</p>
+    <p class="sub">Titles must describe the learning purpose, not just the format. A learner should understand what they will learn or do from the title alone, before opening the item. Use a type prefix only when it prevents ambiguity.</p>
     <div class="dd">
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>Do — descriptive titles</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Do: descriptive titles</div>
         <p class="ex">Video: Why Financial Statements Matter</p>
         <p class="ex">Reading: Introduction to Cash Flow</p>
         <p class="ex">Activity: Analyse an Income Statement</p>
@@ -897,7 +1168,7 @@
         <p class="ex">Reflection: Finance in Your Workplace</p>
       </div>
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Don't — vague or format-only labels</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Don't: vague or format-only labels</div>
         <p class="ex muted">Video 1</p>
         <p class="ex muted">Reading</p>
         <p class="ex muted">Activity</p>
@@ -905,7 +1176,7 @@
         <p class="ex muted">Week 3 stuff</p>
       </div>
     </div>
-    <div class="callout info" style="margin-top:18px"><div class="glyph">i</div><div class="body"><div class="ttl">Why this matters for accessibility</div><p>WCAG 2.4.6 (Headings and Labels) requires that headings and labels describe the topic or purpose of content — including learners navigating by assistive technology, who encounter titles out of visual context. "Video 1" fails this test; "Video: Why Financial Statements Matter" passes it.</p></div></div>
+    <div class="callout info" style="margin-top:18px"><div class="glyph" aria-hidden="true">i</div><div class="body"><div class="ttl">Why this matters for accessibility</div><p>WCAG 2.4.6 (Headings and Labels) requires that headings and labels describe the topic or purpose of content, including for learners navigating by assistive technology, who encounter titles out of visual context. "Video 1" fails this test; "Video: Why Financial Statements Matter" passes it.</p></div></div>
   </div>
 
   <hr class="rule">
@@ -913,35 +1184,35 @@
   <!-- In-page headings -->
   <div class="section">
     <h3><span class="dot" style="background:var(--orange)"></span>In-page heading case</h3>
-    <p class="sub">The Blackboard text editor provides four heading levels. Apply case consistently — Title Case at the top level only, sentence case for everything below.</p>
+    <p class="sub">The Aspire text editor provides four heading levels. Apply case consistently: Title Case at the top level only, sentence case for everything below.</p>
     <div class="grid cols-2">
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:12px">Heading hierarchy &amp; case</h4>
         <div style="font-family:var(--mono);font-size:13px;line-height:1.95;color:var(--ink-soft)">
-          <div><b style="color:var(--blue)">Title</b> (H1) — page title · <span style="color:var(--grey)">Title Case</span></div>
-          <div style="padding-left:18px"><b style="color:var(--blue)">Header</b> (H2) — major section · <span style="color:var(--grey)">sentence case</span></div>
-          <div style="padding-left:36px"><b style="color:var(--blue)">Subheader</b> (H3) — subsection · <span style="color:var(--grey)">sentence case</span></div>
-          <div style="padding-left:54px"><b style="color:var(--blue)">Paragraph</b> — body text · <span style="color:var(--grey)">sentence case</span></div>
+          <div><b style="color:var(--blue)">Title</b> (H1): page title · <span style="color:var(--text-muted)">Title Case</span></div>
+          <div style="padding-left:18px"><b style="color:var(--blue)">Header</b> (H2): major section · <span style="color:var(--text-muted)">sentence case</span></div>
+          <div style="padding-left:36px"><b style="color:var(--blue)">Subheader</b> (H3): subsection · <span style="color:var(--text-muted)">sentence case</span></div>
+          <div style="padding-left:54px"><b style="color:var(--blue)">Paragraph</b>: body text · <span style="color:var(--text-muted)">sentence case</span></div>
         </div>
-        <p style="font-size:13px;color:var(--ink-soft);margin:12px 0 0">Use in order — never skip a level for visual effect.</p>
+        <p style="font-size:13px;color:var(--ink-soft);margin:12px 0 0">Use in order. Never skip a level for visual effect.</p>
       </div>
       <div class="card">
         <h4 style="font-size:17px;margin-bottom:12px">The golden rule</h4>
         <div class="pquote" style="margin:0">
           <p class="q" style="font-size:18px">Name for navigation first, decoration second.</p>
-          <div class="cite">BB Conventions<span>Every course item should tell the learner what it is, where it fits, and what they are expected to do with it.</span></div>
+          <div class="cite">Aspire Conventions<span>Every course item should tell the learner what it is, where it fits, and what they are expected to do with it.</span></div>
         </div>
       </div>
     </div>
     <div class="dd" style="margin-top:18px">
       <div class="dd-card do">
-        <div class="dd-tag"><span class="ic">✓</span>Correct heading case</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Correct heading case</div>
         <p class="ex"><b>Title (H1):</b> Understanding Cash Flow</p>
         <p class="ex"><b>Header (H2):</b> What is cash flow?</p>
         <p class="ex"><b>Subheader (H3):</b> Operating vs investing activities</p>
       </div>
       <div class="dd-card no">
-        <div class="dd-tag"><span class="ic">✕</span>Incorrect — Title Case below H1</div>
+        <div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Incorrect: Title Case below H1</div>
         <p class="ex muted"><b>Header (H2):</b> What Is Cash Flow?</p>
         <p class="ex muted"><b>Subheader (H3):</b> Operating Vs Investing Activities</p>
       </div>
@@ -950,116 +1221,161 @@
 </section>
 
 <!-- ============================================================
-     07 · ACCESSIBILITY
+     08 · ACCESSIBILITY
      ============================================================ -->
 <section class="panel" id="p-access" role="tabpanel" aria-labelledby="t-access">
-  <div class="eyebrow">UDL + WCAG 2.1 AA</div>
+  <div class="eyebrow">UDL 3.0 + WCAG 2.2 AA</div>
   <h2>Accessible by default.</h2>
-  <p class="intro">Accessibility isn't a final check — it's how we design from the first draft. Universal Design for Learning tells us to offer more than one way in; WCAG gives us the measurable baseline.</p>
+  <p class="intro">Accessibility isn't a final check. It's how we design from the first draft. Universal Design for Learning tells us to offer more than one way in; WCAG 2.2 Level AA gives us the measurable baseline. For HTML interactives, the full requirements live in the Interactive Build Checklist v6, and some of them (44px touch targets, two-layer focus rings) deliberately go beyond AA.</p>
 
   <div class="section">
     <h3><span class="dot" style="background:var(--teal)"></span>The three UDL principles</h3>
-    <p class="sub">Build choice in. Different learners access, engage with, and demonstrate learning differently.</p>
+    <p class="sub">Build choice in. Different learners engage with, access and demonstrate learning differently. Reference: CAST UDL Guidelines 3.0 (2024).</p>
     <div class="grid cols-3">
-      <div class="udl" style="background:var(--blue)"><div class="n">PRINCIPLE 01</div><h4>Multiple means of representation</h4><p>Offer content in more than one form — text, visual, audio, video — so the "what" of learning is reachable for everyone.</p></div>
-      <div class="udl" style="background:var(--teal)"><div class="n">PRINCIPLE 02</div><h4>Multiple means of engagement</h4><p>Give learners reasons to care and ways to connect — relevant examples, choice, and the "why" of learning.</p></div>
-      <div class="udl" style="background:var(--purple)"><div class="n">PRINCIPLE 03</div><h4>Multiple means of action &amp; expression</h4><p>Let learners show what they know in more than one way — the "how" of learning.</p></div>
+      <div class="udl" style="background:var(--teal)"><div class="n">PRINCIPLE 01</div><h4>Multiple means of engagement</h4><p>Give learners reasons to care and ways to connect: relevant examples, choice, and the "why" of learning. Activities open with their purpose before the how-to.</p></div>
+      <div class="udl" style="background:var(--blue)"><div class="n">PRINCIPLE 02</div><h4>Multiple means of representation</h4><p>Offer content in more than one form (text, visual, audio, video) so the "what" of learning is reachable for everyone.</p></div>
+      <div class="udl" style="background:var(--purple)"><div class="n">PRINCIPLE 03</div><h4>Multiple means of action &amp; expression</h4><p>Let learners show what they know in more than one way: the "how" of learning.</p></div>
     </div>
   </div>
 
   <div class="section">
-    <h3><span class="dot" style="background:var(--green)"></span>WCAG ship-checklist</h3>
-    <p class="sub">Run this against every asset before it goes into a course.</p>
+    <h3><span class="dot" style="background:var(--green)"></span>WCAG 2.2 ship-checklist</h3>
+    <p class="sub">Run this against every asset before it goes into a course. HTML interactives also run the full pre-flight in section 15 of the checklist.</p>
     <div class="grid cols-2">
       <ul class="check-list">
-        <li><span class="box">✓</span><div><b>Colour contrast ≥ 4.5:1</b> for text (3:1 for large text &amp; UI).<span class="d">Never use Lime or Yellow for text on white.</span></div></li>
-        <li><span class="box">✓</span><div><b>Alt text on every meaningful image;</b> empty alt for decorative.</div></li>
-        <li><span class="box">✓</span><div><b>Headings in logical order</b> — H1→H2→H3, never skipped.</div></li>
-        <li><span class="box">✓</span><div><b>Captions + transcript</b> on all video and audio.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Colour contrast at least 4.5:1</b> for text (3:1 for large text and UI parts).<span class="d">Never Lime, Yellow, Grey or Orange as text on white.</span></div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Alt text and a visible caption on every figure;</b> empty alt for decorative images.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>No text inside images</b> (1.4.5). Put words in real text.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Headings in logical order:</b> H1, H2, H3, never skipped.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Captions and a transcript</b> on all video and audio; nothing flashes.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Meaning never by colour alone:</b> pair it with text, an icon or a pattern.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Descriptive link and button text:</b> "download the case study", not "click here".</div></li>
       </ul>
       <ul class="check-list">
-        <li><span class="box">✓</span><div><b>Everything works by keyboard</b> — every interactive, in a logical tab order.</div></li>
-        <li><span class="box">✓</span><div><b>Meaning never by colour alone</b> — pair it with text or an icon.</div></li>
-        <li><span class="box">✓</span><div><b>Descriptive link text</b> — "download the case study", not "click here".</div></li>
-        <li><span class="box">✓</span><div><b>Body text ≥ 16px</b> and reflows without breaking when zoomed to 200%.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Everything works by keyboard,</b> in a logical order, with a visible focus ring.<span class="d">GIBS standard: two-layer teal ring.</span></div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Focus is never hidden</b> behind a sticky bar or overlay (2.4.11, new in 2.2).</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Drag has a click or keyboard alternative</b> (2.5.7, new in 2.2).</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Targets at least 24 by 24px</b> (2.5.8, new in 2.2).<span class="d">GIBS standard: 44 by 44px.</span></div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Help is in the same place on every page,</b> and learners never re-type what they already entered (3.2.6, 3.3.7).</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Text resizes to 200% and reflows</b> with no sideways scroll; layout survives rotation.</div></li>
+        <li><span class="box" aria-hidden="true">✓</span><div><b>Motion respects</b> <code>prefers-reduced-motion</code>.</div></li>
       </ul>
     </div>
-    <div class="callout reflect" style="margin-top:20px"><div class="glyph">?</div><div class="body"><div class="ttl">Quick gut-check</div><p>Could a learner using only a keyboard, or only a screen reader, or with low vision, complete this exactly as intended? If you're not sure, it's not ready.</p></div></div>
+    <div class="callout reflect" style="margin-top:20px"><div class="glyph" aria-hidden="true">?</div><div class="body"><div class="ttl">Quick gut-check</div><p>Could a learner using only a keyboard, or only a screen reader, or with low vision, complete this exactly as intended? If you're not sure, it's not ready. Test with a real screen reader for at least 30 seconds, and in an actual Aspire course shell.</p></div></div>
   </div>
 </section>
 
 <!-- ============================================================
-     07 · AI ASSISTANT
+     09 · AI IN COURSES
      ============================================================ -->
 <section class="panel" id="p-ai" role="tabpanel" aria-labelledby="t-ai">
-  <div class="eyebrow">A GIBS standard</div>
-  <h2>Every course has an AI study assistant.</h2>
-  <p class="intro">An embedded AI assistant is now part of the standard course build — a always-available study companion that helps learners check understanding, find content, and stay unstuck. It must feel like GIBS: warm, credible, and genuinely helpful.</p>
+  <div class="eyebrow">Governed by SOP 15 and SOP 16</div>
+  <h2>AI in our courses.</h2>
+  <p class="intro">AI study assistants, course mentors and AI-generated images can all add real value, and each one carries governance load. This tab covers how they should look and sound. Whether one is built at all, and who approves it, is set by the SOPs.</p>
 
   <div class="section">
-    <h3><span class="dot" style="background:var(--blue)"></span>What it is — and isn't</h3>
+    <h3><span class="dot" style="background:var(--blue)"></span>Is a bot the right tool?</h3>
+    <p class="sub">Not every course needs an AI assistant. Under SOP 15, every bot request goes through triage first, and the outcome may be to defer, redirect to a non-AI solution, or decline.</p>
+    <ul class="check-list">
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Would something simpler do the job?</b> A reading companion, worksheet interactive or clearer brief often does the same pedagogical work with none of the governance load. A bot is justified when the learning depends on dialogue, elicitation or iterative feedback.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Is there a named academic owner</b> who will read and sign the full system prompt? No owner, no build.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Can we support it for the life of the cohort,</b> including monitoring, cohort-end review and decommissioning?</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Is the lead time realistic?</b> At least eight weeks for a new build, four for a variant of an existing tool.</div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--teal)"></span>The three gates</h3>
+    <div class="table-scroll" role="region" aria-labelledby="gates-cap" tabindex="0">
+      <table class="gibs">
+        <caption id="gates-cap">SOP 15 gates for AI learning bots.</caption>
+        <thead><tr><th scope="col">Gate</th><th scope="col">What it confirms</th><th scope="col">Who signs</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · Compliance</th><td>Data position, information classification, residual risk acceptance, copyright position. IT notified.</td><td>Governance Owner</td><td>Before build begins</td></tr>
+          <tr><th scope="row">2 · Authorship</th><td>The academic owner has read and approved the full system prompt.</td><td>Academic Owner</td><td>Before QA</td></tr>
+          <tr><th scope="row">3 · Deployment</th><td>The Build Standard checklist is complete, with any exception recorded and time-boxed.</td><td>Learning Innovation Lead and Governance Owner</td><td>Before learners get access</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note" style="margin-top:10px">Gate 2 is never provisional: a bot does not reach learners on an unapproved prompt. Full detail lives in SOP 15 and the AI Learning Bot Build Standard v1.1.</p>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--green)"></span>What a bot is, and isn't</h3>
     <div class="dd">
-      <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>It should</div><p class="ex">Answer questions about the course content. Explain a concept another way. Point to the right module. Offer practice questions. Encourage a stuck learner.</p></div>
-      <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>It shouldn't</div><p class="ex muted">Do assessed work for the learner. Invent facts beyond the course. Replace faculty contact. Make decisions a human should own.</p></div>
+      <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>It should</div><p class="ex">Answer questions about the course content. Explain a concept another way. Point to the right module. Offer practice questions. Encourage a stuck learner.</p></div>
+      <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>It shouldn't</div><p class="ex muted">Do assessed work for the learner. Invent facts beyond the course. Replace faculty contact. Make decisions a human should own. Ask for personal or confidential information.</p></div>
     </div>
   </div>
 
   <div class="section">
-    <h3><span class="dot" style="background:var(--lime)"></span>Voice &amp; placement</h3>
+    <h3><span class="dot" style="background:var(--purple)"></span>Voice, look and placement</h3>
     <div class="grid cols-2" style="align-items:start">
       <div>
         <ul class="check-list">
-          <li><span class="box">✓</span><div><b>Same warm, human voice</b> as the rest of the course. The assistant is a colleague, not a chatbot.</div></li>
-          <li><span class="box">✓</span><div><b>Persistent, predictable placement</b> — same corner, every module.</div></li>
-          <li><span class="box">✓</span><div><b>Clearly labelled as AI,</b> with a note on what it can and can't do.</div></li>
-          <li><span class="box">✓</span><div><b>Fully accessible</b> — keyboard, screen reader, and readable contrast.</div></li>
-          <li><span class="box">✓</span><div><b>Honest about limits</b> — "I'm not sure, here's who to ask" beats a confident wrong answer.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>Same warm, human voice</b> as the rest of the course, with no em or en dashes in its replies. A colleague, not a chatbot, and never pretending to be human.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>Clearly labelled as AI,</b> with a note on what it can and can't do. A persona gets a stylised avatar and an "AI persona" label, never a stock photo or AI-generated portrait.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>Persistent, predictable placement:</b> same place, every module.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>A wellbeing support panel</b> on coaching, reflection and leadership tools, where learners are likely to share personal matters.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>Fully accessible:</b> keyboard, screen reader, contrast, usable one-handed on a phone from 320px.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>An export or print route</b> so learners can keep their own record of the conversation.</div></li>
+          <li><span class="box" aria-hidden="true">✓</span><div><b>Honest about limits:</b> "I'm not sure, here's who to ask" beats a confident wrong answer.</div></li>
         </ul>
       </div>
-      <div class="ai-mock">
+      <div class="ai-mock" role="img" aria-label="Example of a GIBS study assistant: a stylised G avatar labelled AI persona, offering to explain a concept, and answering a question about sunk cost in two plain sentences.">
         <div class="ai-head">
-          <div class="avatar">G</div>
-          <div class="who">GIBS Study Assistant<span>Here to help — not to grade</span></div>
+          <div class="avatar" aria-hidden="true">G</div>
+          <div class="who">GIBS Study Assistant <span class="ai-badge">AI persona</span><span class="who-sub">Here to help, not to grade</span></div>
         </div>
         <div class="ai-body">
-          <div class="bub ai">Hi — I can explain a concept, point you to the right section, or set you a quick practice question. What are you working on?</div>
+          <div class="bub ai">Hi. I can explain a concept, point you to the right section, or set you a quick practice question. What are you working on?</div>
           <div class="bub me">Can you explain sunk cost simply?</div>
           <div class="bub ai">Of course. A sunk cost is money you've already spent and can't get back. The key idea: don't let it drive future choices. Want a quick example from the case study?</div>
         </div>
         <div class="ai-foot"><div class="inp">Ask the assistant…</div><div class="send">→</div></div>
       </div>
     </div>
-    <div class="callout warn" style="margin-top:20px"><div class="glyph">!</div><div class="body"><div class="ttl">Tone guardrail</div><p>Warm, never cutesy. No emoji-spam, no exclamation pile-ups, no pretending to be human. Helpful and honest is the brand.</p></div></div>
+    <div class="callout warn" style="margin-top:20px"><div class="glyph" aria-hidden="true">!</div><div class="body"><div class="ttl">Tone guardrail</div><p>Warm, never cutesy. No emoji-spam, no exclamation pile-ups, no pretending to be human. Helpful and honest is the brand.</p></div></div>
+  </div>
+
+  <div class="section">
+    <h3><span class="dot" style="background:var(--maroon)"></span>Other AI in course materials</h3>
+    <div class="grid cols-3">
+      <div class="card role-card"><h4>AI-generated images</h4><p>SOP 16 (draft) and Checklist v6, section 2. Abstract ideas only, a visible disclosure line, a record and faculty approval. See Components.</p></div>
+      <div class="card role-card"><h4>AI in assessments</h4><p>FAC-G001 and the 2026 LLM assessment policy decide what learners may do. Every assessment brief states its AI position.</p></div>
+      <div class="card role-card"><h4>AI-drafted copy</h4><p>A person reads and edits every AI draft before it ships: cut the AI-tells, apply UK/SA spelling, remove every em and en dash. The Toolkit spelling check flags dashes too.</p></div>
+    </div>
   </div>
 </section>
 
 <!-- ============================================================
-     08 · TOOLKIT
+     10 · TOOLKIT
      ============================================================ -->
 <section class="panel" id="p-toolkit" role="tabpanel" aria-labelledby="t-toolkit">
   <div class="eyebrow">Working tools, not just rules</div>
   <h2>The toolkit.</h2>
-  <p class="intro">Two helpers that put this guide to work. Both run entirely in your browser — nothing is sent anywhere, so they work offline and on any host.</p>
+  <p class="intro">Four helpers that put this guide to work. The spelling check, approved-word register and idea generator run entirely in your browser, so nothing leaves your device. Reword with AI sends your text to the Anthropic API through a GIBS endpoint, so read its note before you use it.</p>
 
   <!-- ===== Spelling troubleshooter ===== -->
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>UK / SA spelling troubleshooter</h3>
-    <p class="sub">Paste a word, sentence, or paragraph. It flags US spellings and suggests the GIBS UK/SA form — and quietly points out a few jargon and AI-tells while it's at it.</p>
+    <p class="sub">Paste a word, sentence or paragraph. It flags US spellings and suggests the GIBS UK/SA form, catches every em and en dash, and points out jargon and AI-tells while it's at it.</p>
     <div class="tool">
       <div class="tool-hd"><h4>Check my spelling</h4><span class="tag-mono">UK / SA English</span></div>
-      <p class="tool-note">A rules-and-dictionary check for the common US→UK/SA differences (‑ize→‑ise, color→colour, center→centre, program→programme, and more). It won't catch every word — treat it as a fast first pass, not a replacement for proofreading.</p>
+      <p class="tool-note">A rules-and-dictionary check for the common US to UK/SA differences (‑ize to ‑ise, color to colour, center to centre, program to programme, and more), plus a dash check. It won't catch every word: treat it as a fast first pass, not a replacement for proofreading.</p>
       <label class="field-label" for="sp-in">Your text</label>
       <textarea class="t-area" id="sp-in" placeholder="e.g. Our organization will finalize the color of the program center&hellip;"></textarea>
       <div class="try-chips">
         <span>Try:</span>
-        <button class="chip-btn" data-try="Our organization will finalize the color of the program center.">a sample sentence</button>
-        <button class="chip-btn" data-try="colour">colour</button>
-        <button class="chip-btn" data-try="analyze">analyze</button>
-        <button class="chip-btn" data-try="We must leverage synergies to optimize the catalog.">jargon test</button>
+        <button type="button" class="chip-btn" data-try="Our organization will finalize the color of the program center.">a sample sentence</button>
+        <button type="button" class="chip-btn" data-try="colour">colour</button>
+        <button type="button" class="chip-btn" data-try="analyze">analyze</button>
+        <button type="button" class="chip-btn" data-try="We must leverage synergies to optimize the catalog.">jargon test</button>
+        <button type="button" class="chip-btn" data-try="Complete 2&#8211;4 activities &#8212; then reflect on what you learned.">dash test</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" id="sp-go">Check spelling</button>
-        <button class="btn btn-ghost" id="sp-clear">Clear</button>
+        <button type="button" class="btn btn-primary" id="sp-go">Check spelling</button>
+        <button type="button" class="btn btn-ghost" id="sp-clear">Clear</button>
       </div>
       <div id="sp-result" aria-live="polite"></div>
     </div>
@@ -1070,10 +1386,10 @@
   <!-- ===== Approved-word register ===== -->
   <div class="section">
     <h3><span class="dot" style="background:var(--green)"></span>GIBS approved words</h3>
-    <p class="sub">Some words are correct in more than one form — "self-reflection" and "self reflection" are both valid UK/SA spelling. To keep courses consistent, GIBS picks one. Add the preferred forms here and the spelling troubleshooter will flag the others and suggest the GIBS form.</p>
+    <p class="sub">Some words are correct in more than one form: "self-reflection" and "self reflection" are both valid UK/SA spelling. To keep courses consistent, GIBS picks one. Add the preferred forms here and the spelling troubleshooter will flag the others and suggest the GIBS form.</p>
     <div class="tool">
       <div class="tool-hd"><h4>Approved-word register</h4><span class="tag-mono">House style</span></div>
-      <p class="tool-note">Saved in your browser. To share one canonical list across the team, export it and commit it with the guide — everyone then gets the same list on the next deploy.</p>
+      <p class="tool-note">Saved in your browser. To share one canonical list across the team, export it and commit it with the guide; everyone then gets the same list on the next deploy.</p>
       <table class="gibs" id="aw-table">
         <caption>Preferred GIBS spellings and the variants to avoid.</caption>
         <thead><tr><th scope="col">Use this</th><th scope="col">Instead of</th><th scope="col">Note</th><th scope="col" style="width:44px"><span class="sr-only">Remove</span></th></tr></thead>
@@ -1083,15 +1399,15 @@
         <input class="t-input" id="aw-pref" placeholder="Preferred, e.g. self-reflection" aria-label="Preferred form">
         <input class="t-input" id="aw-avoid" placeholder="Avoid, e.g. self reflection" aria-label="Form to avoid">
         <input class="t-input" id="aw-note" placeholder="Note (optional)" aria-label="Note">
-        <button class="btn btn-primary" id="aw-add">Add</button>
+        <button type="button" class="btn btn-primary" id="aw-add">Add</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-ghost" id="aw-export">Export list (JSON)</button>
-        <button class="btn btn-ghost" id="aw-import-btn">Import list…</button>
+        <button type="button" class="btn btn-ghost" id="aw-export">Export list (JSON)</button>
+        <button type="button" class="btn btn-ghost" id="aw-import-btn">Import list…</button>
         <input type="file" id="aw-import" accept="application/json,.json" hidden>
-        <button class="btn btn-ghost" id="aw-reset">Reset to defaults</button>
+        <button type="button" class="btn btn-ghost" id="aw-reset">Reset to defaults</button>
       </div>
-      <div class="pm-note" style="margin-top:6px"><b>Sharing across the team ·</b> Until the guide has a shared backend, the reliable way to keep one list is to export the JSON, commit it alongside the guide, and re-deploy. I can wire that up for you.</div>
+      <div class="pm-note" style="margin-top:6px"><b>Sharing across the team ·</b> Your additions live only in this browser. To make a word part of house style for everyone, export the JSON and send it to the Standards Owner, who adds it to the defaults in the next release.</div>
     </div>
   </div>
 
@@ -1100,22 +1416,22 @@
   <!-- ===== Reword with AI ===== -->
   <div class="section">
     <h3><span class="dot" style="background:var(--maroon)"></span>Reword with AI</h3>
-    <p class="sub">Paste a paragraph and have it rewritten to GIBS conventions — active voice, plain language, UK/SA spelling, our number rule. Runs through a secure GIBS endpoint; your text isn't stored.</p>
+    <p class="sub">Paste a paragraph and have it rewritten to GIBS conventions: active voice, plain language, UK/SA spelling, our number rule, no dashes. A person still reviews every result before it ships.</p>
     <div class="tool">
       <div class="tool-hd"><h4>Reword a paragraph</h4><span class="tag-mono">Beta · needs setup</span></div>
-      <p class="tool-note">This calls a Netlify Function that holds the GIBS Anthropic key. If you see a "not connected" message, the function still needs to be deployed (see the setup steps).</p>
-      <label class="field-label">What should it do?</label>
-      <div class="seg" id="rw-seg" role="group" aria-label="Reword mode">
-        <button class="opt" data-mode="active" aria-pressed="true">Make active</button>
-        <button class="opt" data-mode="plain" aria-pressed="false">Plain language</button>
-        <button class="opt" data-mode="concise" aria-pressed="false">Shorten</button>
-        <button class="opt" data-mode="gibs" aria-pressed="false">Apply all GIBS conventions</button>
+      <p class="tool-note">This sends your text to the Anthropic API through a GIBS Netlify Function; the guide doesn't store it. <b>Don't paste learner names, marks, submissions or any personal or confidential information.</b> Use it for course copy only. If you see a "not connected" message, the function still needs to be deployed.</p>
+      <p class="field-label" id="rw-mode-lbl">What should it do?</p>
+      <div class="seg" id="rw-seg" role="group" aria-labelledby="rw-mode-lbl">
+        <button type="button" class="opt" data-mode="active" aria-pressed="true">Make active</button>
+        <button type="button" class="opt" data-mode="plain" aria-pressed="false">Plain language</button>
+        <button type="button" class="opt" data-mode="concise" aria-pressed="false">Shorten</button>
+        <button type="button" class="opt" data-mode="gibs" aria-pressed="false">Apply all GIBS conventions</button>
       </div>
       <label class="field-label" for="rw-in" style="margin-top:16px">Your text</label>
       <textarea class="t-area" id="rw-in" placeholder="Paste a paragraph to reword…"></textarea>
       <div class="btn-row">
-        <button class="btn btn-primary" id="rw-go">Reword</button>
-        <button class="btn btn-ghost" id="rw-clear">Clear</button>
+        <button type="button" class="btn btn-primary" id="rw-go">Reword</button>
+        <button type="button" class="btn btn-ghost" id="rw-clear">Clear</button>
       </div>
       <div id="rw-result" aria-live="polite"></div>
     </div>
@@ -1126,20 +1442,20 @@
   <!-- ===== Idea generator ===== -->
   <div class="section">
     <h3><span class="dot" style="background:var(--purple)"></span>HTML interactive idea generator</h3>
-    <p class="sub">Tell it what you want learners to do. It suggests an interaction pattern with its UDL rationale and a WCAG checklist tailored to that pattern — so accessibility is baked in from the idea stage.</p>
+    <p class="sub">Tell it what you want learners to do. It suggests an interaction pattern with its UDL rationale, its save-and-print tier, and a WCAG checklist tailored to that pattern, so accessibility is baked in from the idea stage.</p>
     <div class="tool">
-      <div class="tool-hd"><h4>Generate an idea</h4><span class="tag-mono">UDL + WCAG 2.1 AA</span></div>
+      <div class="tool-hd"><h4>Generate an idea</h4><span class="tag-mono">UDL 3.0 + WCAG 2.2 AA</span></div>
       <p class="tool-note">Pick a learning intent and, if you like, narrow by a UDL principle. Each idea comes with why it works and how to build it accessibly.</p>
 
-      <label class="field-label">1 &middot; What do you want learners to do?</label>
-      <div class="seg" id="intent-seg" role="group" aria-label="Learning intent">
-        <button class="opt" data-intent="recall" aria-pressed="true">Recall &amp; define</button>
-        <button class="opt" data-intent="compare" aria-pressed="false">Compare &amp; contrast</button>
-        <button class="opt" data-intent="apply" aria-pressed="false">Apply to a scenario</button>
-        <button class="opt" data-intent="sequence" aria-pressed="false">Sequence a process</button>
-        <button class="opt" data-intent="explore" aria-pressed="false">Explore &amp; discover</button>
-        <button class="opt" data-intent="reflect" aria-pressed="false">Reflect &amp; self-assess</button>
-        <button class="opt" data-intent="check" aria-pressed="false">Check understanding</button>
+      <p class="field-label" id="intent-lbl">1 &middot; What do you want learners to do?</p>
+      <div class="seg" id="intent-seg" role="group" aria-labelledby="intent-lbl">
+        <button type="button" class="opt" data-intent="recall" aria-pressed="true">Recall &amp; define</button>
+        <button type="button" class="opt" data-intent="compare" aria-pressed="false">Compare &amp; contrast</button>
+        <button type="button" class="opt" data-intent="apply" aria-pressed="false">Apply to a scenario</button>
+        <button type="button" class="opt" data-intent="sequence" aria-pressed="false">Sequence a process</button>
+        <button type="button" class="opt" data-intent="explore" aria-pressed="false">Explore &amp; discover</button>
+        <button type="button" class="opt" data-intent="reflect" aria-pressed="false">Reflect &amp; self-assess</button>
+        <button type="button" class="opt" data-intent="check" aria-pressed="false">Check understanding</button>
       </div>
 
       <div class="gen-controls">
@@ -1153,33 +1469,33 @@
           </select>
         </div>
         <div class="btn-row" style="margin-top:0">
-          <button class="btn btn-primary" id="gen-go">Generate idea</button>
+          <button type="button" class="btn btn-primary" id="gen-go">Generate idea</button>
         </div>
       </div>
 
-      <div id="idea-out" aria-live="polite"></div>
+      <div id="idea-out"></div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     10 · TEMPLATES
+     11 · TEMPLATES
      ============================================================ -->
 <section class="panel" id="p-templates" role="tabpanel" aria-labelledby="t-templates">
   <div class="eyebrow">Instructional Design · Course Templates</div>
   <h2>Templated assets and reusable components.</h2>
-  <p class="intro">A shared set of templated assets keeps GIBS courses consistent, accessible and familiar to learners. Use the approved templates wherever possible — new patterns should only be created when a clear learning need cannot be met by an existing component.</p>
+  <p class="intro">A shared set of templated assets keeps GIBS courses consistent, accessible and familiar to learners. Use the approved templates wherever possible. New patterns should only be created when a clear learning need cannot be met by an existing component.</p>
 
   <!-- Core principle -->
   <div class="section">
     <h3><span class="dot" style="background:var(--blue)"></span>Core principle: every component must earn its place</h3>
     <p class="sub">Use a component when it improves clarity, orientation, action, engagement or accessibility. Before adding one, run through this checklist.</p>
     <ul class="check-list">
-      <li><span class="box">✓</span><div>Does this help the learner understand what to do?</div></li>
-      <li><span class="box">✓</span><div>Does this reduce cognitive load?</div></li>
-      <li><span class="box">✓</span><div>Does this make the content easier to scan, navigate or apply?</div></li>
-      <li><span class="box">✓</span><div>Is the component accessible to keyboard and screen-reader users?</div></li>
-      <li><span class="box">✓</span><div><b>If not — would a heading, paragraph, list or table be clearer?</b> If yes, use plain content instead.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div>Does this help the learner understand what to do?</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div>Does this reduce cognitive load?</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div>Does this make the content easier to scan, navigate or apply?</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div>Is the component accessible to keyboard and screen-reader users?</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>If not, would a heading, paragraph, list or table be clearer?</b> If yes, use plain content instead.</div></li>
     </ul>
   </div>
 
@@ -1191,7 +1507,7 @@
     <p class="sub">These assets should be used consistently across all GIBS online courses. See the component templates section below for copy structure.</p>
     <div style="overflow-x:auto">
       <table class="gibs">
-        <caption>Standard templated assets — purpose and usage trigger.</caption>
+        <caption>Standard templated assets: purpose and usage trigger.</caption>
         <thead><tr><th scope="col">Asset</th><th scope="col">Purpose</th><th scope="col">Use when</th></tr></thead>
         <tbody>
           <tr><td><b>Live Session box</b></td><td>Orient learners before a synchronous session</td><td>Learners need date, time, topic, preparation and joining instructions</td></tr>
@@ -1203,7 +1519,8 @@
           <tr><td><b>Discussion prompt</b></td><td>Guide online participation</td><td>Learners need to post, respond or engage with peers</td></tr>
           <tr><td><b>Knowledge check intro</b></td><td>Introduce a formative quiz or self-check</td><td>Learners need to understand the activity is low-stakes and for practice</td></tr>
           <tr><td><b>Accordion</b></td><td>Organise optional or secondary information</td><td>Learners may only need to open selected sections</td></tr>
-          <tr><td><b>Flip cards</b></td><td>Reveal definitions, examples or concept checks</td><td>Learners benefit from active recall</td></tr>
+          <tr><td><b>Reveal cards</b></td><td>Reveal definitions, examples or concept checks</td><td>Learners benefit from active recall</td></tr>
+          <tr><td><b>Figure</b></td><td>Present an image, graph or diagram with a title and caption</td><td>Any image, chart or diagram appears on the page</td></tr>
           <tr><td><b>Glossary</b></td><td>Define key terms consistently</td><td>A course includes technical or programme-specific terminology</td></tr>
           <tr><td><b>Tabs</b></td><td>Compare parallel categories or views</td><td>Learners need to move between equivalent sections</td></tr>
           <tr><td><b>Video embed block</b></td><td>Present video with learning context</td><td>Learners need a title, duration, purpose, transcript and captions</td></tr>
@@ -1227,12 +1544,13 @@
         <caption>Recommended component by learning need.</caption>
         <thead><tr><th scope="col">Learning need</th><th scope="col">Recommended component</th><th scope="col">Avoid</th></tr></thead>
         <tbody>
-          <tr><td>Present a short list of key ideas</td><td>Bulleted list or Key takeaways box</td><td>Flip cards or accordions</td></tr>
+          <tr><td>Present a short list of key ideas</td><td>Bulleted list or Key takeaways box</td><td>Reveal cards or accordions</td></tr>
           <tr><td>Explain a process</td><td>Numbered list</td><td>Accordion</td></tr>
-          <tr><td>Define key terms</td><td>Glossary or flip cards</td><td>Long paragraphs</td></tr>
-          <tr><td>Compare concepts</td><td>Table or tabs</td><td>Flip cards</td></tr>
+          <tr><td>Define key terms</td><td>Glossary or reveal cards</td><td>Long paragraphs</td></tr>
+          <tr><td>Compare concepts</td><td>Table or tabs</td><td>Reveal cards</td></tr>
           <tr><td>Prepare learners for a live session</td><td>Live Session box</td><td>Paragraph hidden in the page</td></tr>
-          <tr><td>Give assessment instructions</td><td>Assessment brief box</td><td>Accordion or flip cards</td></tr>
+          <tr><td>Give assessment instructions</td><td>Assessment brief box</td><td>Accordion or reveal cards</td></tr>
+          <tr><td>Show an image or diagram</td><td>Figure (title box, caption box, alt text)</td><td>An image with alt text but no visible caption</td></tr>
           <tr><td>Prompt reflection</td><td>Reflection prompt</td><td>Generic callout</td></tr>
           <tr><td>Guide discussion</td><td>Discussion prompt</td><td>Unstructured paragraph</td></tr>
           <tr><td>Provide optional detail</td><td>Accordion</td><td>Main body text for non-essential content</td></tr>
@@ -1252,16 +1570,16 @@
     <p class="sub">Do not use a component when plain content would be clearer. Avoid interactive components in these situations.</p>
     <div class="grid cols-2">
       <ul class="check-list">
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The content is essential and must be seen by all learners</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The learner must follow a sequence of steps</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The interaction hides assessment instructions</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The content is too long to scan easily</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The content is essential and must be seen by all learners</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The learner must follow a sequence of steps</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The interaction hides assessment instructions</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The content is too long to scan easily</div></li>
       </ul>
       <ul class="check-list">
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The component is used only for visual variety</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>A heading, list, table or paragraph would be clearer</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The component creates unnecessary clicks</div></li>
-        <li><span class="box" style="border-color:var(--red);color:var(--red)">✕</span><div>The component has not been tested for accessibility</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The component is used only for visual variety</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>A heading, list, table or paragraph would be clearer</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The component creates unnecessary clicks</div></li>
+        <li><span class="box" aria-hidden="true" style="border-color:var(--red);color:var(--red)">✕</span><div>The component has not been tested for accessibility</div></li>
       </ul>
     </div>
   </div>
@@ -1276,7 +1594,7 @@
     <h4 class="subhead-min">Course structure blocks</h4>
 
     <details class="acc">
-      <summary>Live Session box<span class="chev">+</span></summary>
+      <summary>Live Session box<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Learners need to prepare for or attend a synchronous session. Include: session title, date and time, facilitator name (if available), purpose, preparation required, joining instructions, and what to do after the session.</p>
         <pre class="spec" style="margin-top:14px">Live Session: [Session title]
@@ -1294,16 +1612,16 @@ be added to the course where applicable.</pre>
     </details>
 
     <details class="acc">
-      <summary>Assessment brief box<span class="chev">+</span></summary>
+      <summary>Assessment brief box<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use when:</b> Presenting formal assessment information. Include: title, weighting, aligned outcomes, task overview, deliverables, format, due date, submission location, and AI / academic integrity guidance where relevant.</p>
+        <p><b>Use when:</b> Presenting formal assessment information. Include: title, weighting, aligned outcomes, task overview, deliverables, format, due date, submission location, and the assessment's AI position in line with FAC-G001 and the course outline Gen AI statement.</p>
         <pre class="spec" style="margin-top:14px">Assessment [N]: [Assessment title]
 
 Weighting: [percentage]
 Aligned outcomes: [CO1, CO2, TO1, etc.]
 Submit: [file type or submission format]
 Due date: [date and time]
-Submission location: [Blackboard link or location]
+Submission location: [Aspire link or location]
 
 In this assessment, you will [briefly describe the task].
 
@@ -1312,12 +1630,15 @@ To complete this assessment:
 2. [Step 2]
 3. [Step 3]
 
+Use of AI: [State what is and is not permitted, in line with FAC-G001
+and the course outline Gen AI statement, and how to reference AI use.]
+
 Before you submit, check that you have included all required deliverables.</pre>
       </div>
     </details>
 
     <details class="acc">
-      <summary>Activity instruction box<span class="chev">+</span></summary>
+      <summary>Activity instruction box<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Learners need to complete a task. Be action-oriented and make the expected output clear. Include: title, estimated time, purpose, numbered instructions, expected output, and completion requirement.</p>
         <pre class="spec" style="margin-top:14px">Activity: [Activity title]
@@ -1339,9 +1660,9 @@ post, save or do next].</pre>
     <h4 class="subhead-min" style="margin-top:30px">Learning prompts</h4>
 
     <details class="acc">
-      <summary>Reflection prompt<span class="chev">+</span></summary>
+      <summary>Reflection prompt<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use when:</b> Learners need to connect concepts to their own experience or workplace. Keep prompts specific and manageable — avoid asking too many questions at once. If a formal response is required, use a numbered list and make the expectation clear.</p>
+        <p><b>Use when:</b> Learners need to connect concepts to their own experience or workplace. Keep prompts specific and manageable, and avoid asking too many questions at once. If a formal response is required, use a numbered list and make the expectation clear.</p>
         <pre class="spec" style="margin-top:14px">Reflection: [Prompt title]
 
 Take a few minutes to reflect on the following question:
@@ -1356,7 +1677,7 @@ You may want to consider:
     </details>
 
     <details class="acc">
-      <summary>Discussion prompt<span class="chev">+</span></summary>
+      <summary>Discussion prompt<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Learners need to engage with peers. Include: topic, question or task, expected format, reply requirement, deadline where relevant.</p>
         <pre class="spec" style="margin-top:14px">Discussion: [Discussion title]
@@ -1377,9 +1698,9 @@ a connection to the course content.</pre>
     </details>
 
     <details class="acc">
-      <summary>Knowledge check intro<span class="chev">+</span></summary>
+      <summary>Knowledge check intro<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use when:</b> Introducing a formative quiz or self-check. Make clear it is low-stakes and for practice — not an assessed submission.</p>
+        <p><b>Use when:</b> Introducing a formative quiz or self-check. Make clear it is low-stakes and for practice, not an assessed submission.</p>
         <pre class="spec" style="margin-top:14px">Knowledge check: [Topic]
 
 This knowledge check will help you test your understanding of
@@ -1394,7 +1715,7 @@ moving on.</pre>
     <h4 class="subhead-min" style="margin-top:30px">Media &amp; resources</h4>
 
     <details class="acc">
-      <summary>Video embed block<span class="chev">+</span></summary>
+      <summary>Video embed block<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Presenting a video. Every video must have context, a guiding question, captions and a transcript.</p>
         <pre class="spec" style="margin-top:14px">Video: [Video title]
@@ -1413,7 +1734,7 @@ resources].</pre>
     </details>
 
     <details class="acc">
-      <summary>Resource card<span class="chev">+</span></summary>
+      <summary>Resource card<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Linking to a document, article, PDF, template, worksheet or external resource. Always explain what it is and why the learner should open it.</p>
         <pre class="spec" style="margin-top:14px">Resource: [Resource title]
@@ -1426,7 +1747,7 @@ Use this resource to [explain the purpose]. You will need it for
     </details>
 
     <details class="acc">
-      <summary>AI assistant guidance block<span class="chev">+</span></summary>
+      <summary>AI assistant guidance block<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> A course includes an AI-supported learning activity. Explain what the assistant is for, how to use it and what the limits are.</p>
         <pre class="spec" style="margin-top:14px">Using the AI assistant
@@ -1452,10 +1773,32 @@ materials, assessment instructions and your own judgement.</pre>
       </div>
     </details>
 
+    <details class="acc">
+      <summary>AI-generated image: disclosure line and record<span class="chev" aria-hidden="true">+</span></summary>
+      <div class="acc-body">
+        <p><b>Use when:</b> Any AI-generated image appears in course material, in any format. The disclosure line goes in the caption box, on its own line after the learner caption. The record goes in the course development notes (SOP 16, draft awaiting sign-off).</p>
+        <pre class="spec" style="margin-top:14px">Disclosure line (in the caption box):
+Image generated by AI ([tool], [month year]).
+
+Record (course development notes):
+Course and page:        [course code, page or file]
+Purpose:                [abstract idea, metaphor or fictional scenario]
+Tool and version:       [tool]
+Date generated:         [date]
+Full prompt:            [paste the full prompt, ending "no text, no logos,
+                        no signage, no lettering"]
+Original file kept at:  [location]
+Checks done:            [errors at full size / representation / alt text
+                        written or checked by a person]
+Reviewer:               [name]
+Approved by (faculty):  [name, date]</pre>
+      </div>
+    </details>
+
     <h4 class="subhead-min" style="margin-top:30px">Closers</h4>
 
     <details class="acc">
-      <summary>Key takeaways box<span class="chev">+</span></summary>
+      <summary>Key takeaways box<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> Summarising essential points at the end of a lesson, topic or complex explanation. Keep the list short and focused.</p>
         <pre class="spec" style="margin-top:14px">Key takeaways
@@ -1468,9 +1811,9 @@ In this section, you learned that:
     </details>
 
     <details class="acc">
-      <summary>Next steps box<span class="chev">+</span></summary>
+      <summary>Next steps box<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use when:</b> Guiding learners to their next action — especially useful at the end of a lesson, topic or activity.</p>
+        <p><b>Use when:</b> Guiding learners to their next action, especially useful at the end of a lesson, topic or activity.</p>
         <pre class="spec" style="margin-top:14px">Next steps
 
 You are now ready to:
@@ -1485,27 +1828,27 @@ Then continue to [next topic, activity or assessment].</pre>
     <h4 class="subhead-min" style="margin-top:30px">Content containers</h4>
 
     <details class="acc">
-      <summary>Accordion usage rules<span class="chev">+</span></summary>
+      <summary>Accordion usage rules<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use for:</b> optional or expandable information — FAQs, additional explanations, supporting examples. <b>Do not use</b> for content all learners must read: assessment instructions, required steps, due dates, core learning content.</p>
+        <p><b>Use for:</b> optional or expandable information: FAQs, additional explanations, supporting examples. <b>Do not use</b> for content all learners must read: assessment instructions, required steps, due dates, core learning content.</p>
         <p style="margin-top:10px"><b>Headings:</b> sentence case, clear and descriptive.</p>
         <div class="dd" style="margin-top:14px">
-          <div class="dd-card do"><div class="dd-tag"><span class="ic">✓</span>Do</div><p class="ex">What to prepare before the live session</p><p class="ex">Additional reading</p><p class="ex">Frequently asked questions</p><p class="ex">Examples of financial ratios</p></div>
-          <div class="dd-card no"><div class="dd-tag"><span class="ic">✕</span>Don't</div><p class="ex muted">More information</p><p class="ex muted">Click here</p><p class="ex muted">Important</p><p class="ex muted">Section 1</p></div>
+          <div class="dd-card do"><div class="dd-tag"><span class="ic" aria-hidden="true">✓</span>Do</div><p class="ex">What to prepare before the live session</p><p class="ex">Additional reading</p><p class="ex">Frequently asked questions</p><p class="ex">Examples of financial ratios</p></div>
+          <div class="dd-card no"><div class="dd-tag"><span class="ic" aria-hidden="true">✕</span>Don't</div><p class="ex muted">More information</p><p class="ex muted">Click here</p><p class="ex muted">Important</p><p class="ex muted">Section 1</p></div>
         </div>
       </div>
     </details>
 
     <details class="acc">
-      <summary>Flip card usage rules<span class="chev">+</span></summary>
+      <summary>Reveal card usage rules<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
-        <p><b>Use for:</b> key terms and definitions, short examples, concept checks, myth vs fact, question and answer pairs. Each card should contain one idea only — keep the front short and the back concise.</p>
+        <p><b>Use for:</b> key terms and definitions, short examples, concept checks, myth vs fact, question and answer pairs. Each card should contain one idea only: keep the prompt short and the answer concise. Build it as a real button with <code>aria-expanded</code> that shows and hides the answer. Don't use a 3D CSS flip: it is unreliable inside Aspire's iframe.</p>
         <p style="margin-top:10px"><b>Do not use for:</b> long explanations, essential instructions, assessment requirements, sequential processes, or content learners need to copy or reference easily.</p>
       </div>
     </details>
 
     <details class="acc">
-      <summary>Glossary usage rules<span class="chev">+</span></summary>
+      <summary>Glossary usage rules<span class="chev" aria-hidden="true">+</span></summary>
       <div class="acc-body">
         <p><b>Use when:</b> A course includes technical, disciplinary or programme-specific terminology. Each entry: term, plain-language definition, example where useful, context of use. Sentence case for definitions.</p>
         <pre class="spec" style="margin-top:14px">Liquidity
@@ -1523,16 +1866,17 @@ convert assets into cash to meet its short-term obligations.</pre>
     <h3><span class="dot" style="background:var(--orange)"></span>Accessibility requirements</h3>
     <p class="sub">All templated assets must support accessibility and learner navigation. Check every item before publishing.</p>
     <ul class="check-list">
-      <li><span class="box">✓</span><div><b>Headings</b> are descriptive and follow the correct hierarchy — Title → Header → Subheader.</div></li>
-      <li><span class="box">✓</span><div><b>Links</b> describe their destination or purpose — not "click here" or "read more".</div></li>
-      <li><span class="box">✓</span><div><b>Buttons and interactive elements</b> can be used with a keyboard and show a visible focus indicator.</div></li>
-      <li><span class="box">✓</span><div><b>Colour</b> is not the only way meaning is communicated — labels or patterns are also present.</div></li>
-      <li><span class="box">✓</span><div><b>Text contrast</b> meets WCAG 2.1 AA — 4.5:1 for normal text, 3:1 for large text.</div></li>
-      <li><span class="box">✓</span><div><b>Images</b> include appropriate alt text. Decorative images use <code>alt=""</code>.</div></li>
-      <li><span class="box">✓</span><div><b>Videos</b> include captions and a transcript wherever possible.</div></li>
-      <li><span class="box">✓</span><div><b>Tables</b> are used for data, not layout, with properly marked-up header cells.</div></li>
-      <li><span class="box">✓</span><div><b>Accordions and interactive components</b> have clear, descriptive labels and degrade gracefully if the interaction fails.</div></li>
-      <li><span class="box">✓</span><div><b>Lists</b> use proper list markup — not typed dashes or symbols on separate lines.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Headings</b> are descriptive and follow the correct hierarchy: Title, Header, Subheader.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Links</b> describe their destination or purpose, not "click here" or "read more".</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Buttons and interactive elements</b> can be used with a keyboard and show a visible focus indicator.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Colour</b> is not the only way meaning is communicated: labels or patterns are also present.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Text contrast</b> meets WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Images</b> are figures: a title box, a visible caption box and alt text. Decorative images use <code>alt=""</code>. AI-generated images carry the disclosure line (SOP 16).</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Videos</b> include captions and a transcript wherever possible.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Tables</b> are used for data, not layout, with properly marked-up header cells.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Accordions and interactive components</b> have clear, descriptive labels and degrade gracefully if the interaction fails.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Lists</b> use proper list markup, not typed dashes or symbols on separate lines.</div></li>
+      <li><span class="box" aria-hidden="true">✓</span><div><b>Interactives that collect input</b> are Tier 3: a Print/Save button at the bottom and the standard persistence notice, word for word.</div></li>
     </ul>
   </div>
 
@@ -1545,7 +1889,7 @@ convert assets into cash to meet its short-term obligations.</pre>
     <div class="grid cols-2">
       <div class="card">
         <h4 style="font-size:16px;margin-bottom:10px">Adding a new component</h4>
-        <p style="font-size:14.5px;color:var(--ink-soft);margin:0">A new component should only be added if it solves a recurring learning design need, supports accessibility, works across devices, can be reused across courses, has clear usage guidance and aligns with GIBS Digital Education visual and editorial conventions.</p>
+        <p style="font-size:14.5px;color:var(--ink-soft);margin:0">A new component should only be added if it solves a recurring learning design need, meets the Interactive Build Checklist v6 and passes its pre-flight, works across devices, can be reused across courses, has clear usage guidance and aligns with GIBS Digital Education visual and editorial conventions. Raise it with the Standards Owner; it enters the library with the next signed-off version of this guide.</p>
       </div>
       <div class="card">
         <h4 style="font-size:16px;margin-bottom:10px">Deprecated components</h4>
@@ -1553,8 +1897,8 @@ convert assets into cash to meet its short-term obligations.</pre>
       </div>
     </div>
     <div class="callout key" style="margin-top:22px">
-      <div class="glyph">★</div>
-      <div class="body"><div class="ttl">The golden rule</div><p>Use the simplest effective format. If a heading, paragraph, list or table communicates the content clearly, use that. If a component genuinely improves learner orientation, action, understanding or accessibility — use the approved template.</p></div>
+      <div class="glyph" aria-hidden="true">★</div>
+      <div class="body"><div class="ttl">The golden rule</div><p>Use the simplest effective format. If a heading, paragraph, list or table communicates the content clearly, use that. If a component genuinely improves learner orientation, action, understanding or accessibility, use the approved template.</p></div>
     </div>
   </div>
 </section>
@@ -1567,47 +1911,47 @@ convert assets into cash to meet its short-term obligations.</pre>
         <h3 id="pm-title">AI build prompt</h3>
         <span class="pm-sub" id="pm-sub">Ready to paste into your AI tool</span>
       </div>
-      <button class="modal-x" id="pm-close" aria-label="Close prompt">&times;</button>
+      <button type="button" class="modal-x" id="pm-close" aria-label="Close prompt">&times;</button>
     </header>
     <div class="modal-body">
-      <p class="muted">Pick the tool you'll build with, then copy the prompt. It already includes the GIBS brand, UDL and WCAG requirements for this interaction — just fill in your topic and content where shown in [BRACKETS].</p>
-      <label class="field-label">Which tool are you using?</label>
-      <div class="seg" id="tool-seg" role="group" aria-label="AI tool">
-        <button class="opt" data-tool="claude-code" aria-pressed="true">Claude Code</button>
-        <button class="opt" data-tool="chat" aria-pressed="false">Claude / ChatGPT</button>
-        <button class="opt" data-tool="editor" aria-pressed="false">Cursor / Copilot</button>
+      <p class="muted">Pick the tool you'll build with, then copy the prompt. It already includes the Interactive Build Checklist v6 requirements for this interaction: just fill in your topic and content where shown in [BRACKETS].</p>
+      <p class="field-label" id="tool-lbl">Which tool are you using?</p>
+      <div class="seg" id="tool-seg" role="group" aria-labelledby="tool-lbl">
+        <button type="button" class="opt" data-tool="claude-code" aria-pressed="true">Claude Code</button>
+        <button type="button" class="opt" data-tool="chat" aria-pressed="false">Claude / ChatGPT</button>
+        <button type="button" class="opt" data-tool="editor" aria-pressed="false">Cursor / Copilot</button>
       </div>
       <label class="field-label" for="pm-text" style="margin-top:18px">Your prompt</label>
       <textarea class="t-area" id="pm-text" readonly spellcheck="false"></textarea>
       <div class="btn-row">
-        <button class="btn btn-primary" id="pm-copy">Copy prompt</button>
-        <button class="btn btn-ghost" id="pm-close2">Close</button>
+        <button type="button" class="btn btn-primary" id="pm-copy">Copy prompt</button>
+        <button type="button" class="btn btn-ghost" id="pm-close2">Close</button>
         <span id="pm-copied" aria-live="polite">Copied ✓</span>
       </div>
-      <div class="pm-note"><b>How to use&nbsp;·</b> Paste into your tool, replace the [BRACKETED] placeholders with your real topic and content, and ask it to build. When it's done, run it through the WCAG checklist in this guide before adding it to your course.</div>
+      <div class="pm-note"><b>How to use&nbsp;·</b> Paste into your tool, replace the [BRACKETED] placeholders with your real topic and content, and ask it to build. When it's done, run the checklist v6 pre-flight (section 15) before adding it to your course. The AI's build is a first draft, not a finished interactive.</div>
     </div>
   </div>
 </div>
 
 </main>
     <footer class="footer">
-      <div><b>GIBS Brand &amp; Content Style Guide</b> · for the Instructional Design team · v1.0</div>
-      <div>Globally accredited, proudly African. · Last updated June 2026</div>
+      <div><b>GIBS Brand &amp; Content Style Guide</b> · for the Instructional Design team · v2.0 · aligned with Interactive Build Checklist v6</div>
+      <div>Globally accredited, proudly African. · Last updated 1 December 2026</div>
     </footer>
   </div><!-- /.page-content -->
 </div><!-- /.page-body -->
 
 <!-- Team notes (per-tab) -->
-<button class="notes-fab" id="notes-fab" hidden aria-expanded="false">Notes<span class="notes-count" id="notes-count" hidden>0</span></button>
-<div class="notes-drawer" id="notes-drawer" hidden role="dialog" aria-label="Team notes">
+<button type="button" class="notes-fab" id="notes-fab" hidden aria-expanded="false" aria-controls="notes-drawer">Notes<span class="notes-count" id="notes-count" hidden aria-hidden="true">0</span><span class="sr-only" id="notes-count-sr"></span></button>
+<div class="notes-drawer" id="notes-drawer" hidden role="dialog" aria-labelledby="notes-title-el">
   <div class="notes-hd">
     <div>
-      <div class="notes-title">Team notes</div>
+      <h2 class="notes-title" id="notes-title-el">Team notes</h2>
       <div class="notes-sub" id="notes-tab-label">This page</div>
     </div>
-    <button class="modal-x" id="notes-close" aria-label="Close notes">&times;</button>
+    <button type="button" class="modal-x" id="notes-close" aria-label="Close notes">&times;</button>
   </div>
-  <div class="notes-list" id="notes-list"></div>
+  <div class="notes-list" id="notes-list" aria-live="polite"></div>
   <form class="notes-form" id="notes-form">
     <div class="notes-row">
       <input class="t-input" id="note-name" placeholder="Your name" aria-label="Your name">

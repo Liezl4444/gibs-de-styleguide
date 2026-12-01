@@ -1,10 +1,11 @@
 // netlify/functions/reword.mjs
-// GIBS Style Guide — AI reword endpoint.
+// GIBS Style Guide: AI reword endpoint (staff tool, course copy only).
 // Calls the Anthropic Messages API server-side so the key is never exposed.
 // Requires the env var ANTHROPIC_API_KEY (set in Netlify → Site settings → Environment variables).
 // Optional env var CLAUDE_MODEL to override the model.
 
-const MODEL = process.env.CLAUDE_MODEL || "claude-3-5-sonnet-latest";
+// claude-3-5-sonnet-latest has been retired; override with CLAUDE_MODEL if needed.
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
 const MODES = {
   active:  "Rewrite the text in the active voice. Keep the meaning, facts and figures exactly the same.",
@@ -19,7 +20,9 @@ const GIBS = `GIBS house style:
 - Active voice. Short sentences. One idea per paragraph.
 - No jargon or AI-tells (no "delve", "leverage", "unlock", "elevate", "seamless", "in today's fast-paced world").
 - Sentence case for in-page headings; Title Case only for course/module/page titles. Never ALL CAPS.
-- Numbers: words for one to nine, numerals for 10 and above; numerals for marks, %, times, dates, steps and money. Rand uses a space as the thousands separator: R100 000, not R100,000.
+- Numbers: words for one to nine, numerals for 10 and above; numerals for marks, %, times, dates, steps and money. Rand uses a space as the thousands separator: R100 000, not R100,000. Ranges use "to" (2 to 4), never a dash.
+- Never use an em dash or an en dash. Use a comma, full stop, colon or "and" instead.
+- The learning management system is called Aspire.
 - Do not invent facts. Preserve every data point, name and figure.`;
 
 export default async (req) => {
@@ -39,7 +42,7 @@ export default async (req) => {
   const system =
     `You are a careful editor for GIBS (Gordon Institute of Business Science) online courses. ${MODES[mode]}\n\n` +
     `Always apply this house style:\n${GIBS}\n\n` +
-    `Return ONLY the revised text — no preamble, no commentary, no quotation marks around it.`;
+    `Return ONLY the revised text: no preamble, no commentary, no quotation marks around it.`;
 
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -63,7 +66,10 @@ export default async (req) => {
     }
 
     const data = await r.json();
-    const out = (data.content || []).map((b) => b.text || "").join("").trim();
+    // Belt and braces: strip any dash the model still produces (Checklist v6, section 13)
+    const out = (data.content || []).map((b) => b.text || "").join("").trim()
+      .replace(/(\d)\s*\u2013\s*(\d)/g, "$1 to $2")
+      .replace(/\s*[\u2013\u2014]\s*/g, ", ");
     return json({ result: out });
   } catch (e) {
     return json({ error: "Request failed: " + e.message }, 500);

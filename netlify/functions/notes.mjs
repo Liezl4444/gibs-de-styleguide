@@ -1,5 +1,5 @@
 // netlify/functions/notes.mjs
-// GIBS Style Guide — per-tab team notes (questions & suggestions).
+// GIBS Style Guide: per-tab team notes (questions & suggestions).
 // Reading is open to everyone. Posting / resolving / deleting requires the
 // shared team passcode in the env var NOTES_PASSCODE.
 // Stored in Netlify Blobs (store "gibs-notes", key "notes").
